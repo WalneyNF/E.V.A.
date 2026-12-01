@@ -1,0 +1,12 @@
+dados.json
+dados-backup*.json
+memoria.json
+intencoes.json
+clinc-treino.json
+clinc-prova.json
+.env
+__pycache__/
+*.pyc
+.venv/
+relatorios/
+modelos/

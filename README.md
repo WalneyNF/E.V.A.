@@ -1,3 +1,5 @@
+![E.V.A. — identidade vetorial](assets/eva-logo.svg)
+
 # E.V.A. — Evolutionary Virtual Assistant
 
 **Assistente Virtual Evolutiva | Training Studio 0.6.0**
@@ -71,3 +73,10 @@ Dados externos conservam suas licenças e atribuições. Não publique arquivos 
 TF-IDF, n-grams, validação independente, calibração, NumPy, redes multicamadas, RAG e modelos generativos experimentais.
 
 **Nota de publicação:** este README inicial documenta a versão local; os arquivos-fonte e a arte da capa ainda precisam ser enviados ao repositório.
+
+
+## Academia
+
+[Índice dos manuais](manuais/index.html) · [Roadmap científico](roadmap.html) · [Histórico](CHANGELOG.md)
+
+A identidade vetorial é uma recriação da marca; a capa PNG original permanece pendente de transferência.
