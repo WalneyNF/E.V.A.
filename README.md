@@ -2,6 +2,66 @@
 
 # E.V.A. — Evolutionary Virtual Assistant
 
+**Assistente Virtual Evolutiva | Cognitive Intelligence Studio 2.0.2**
+
+**Autor:** Walney Moreira Klein — walneyk@hotmail.com  
+**Licença do código original:** MIT.
+
+> Estado da publicação: a distribuição local 2.0.2 foi construída e testada. O envio integral dos seus 59 arquivos ao GitHub ainda está pendente. Este README não implica que os fontes da versão atual já estejam disponíveis neste repositório.
+
+## Recursos da distribuição 2.0.2
+
+- Classificador Softmax de intenções, treinamento e provas independentes.
+- Escola de código N-gram, síntese de expressões, tokenização e AST Python.
+- Python & Data Science Academy com 1.000 exercícios didáticos, NumPy, Pandas, SciPy, SymPy, Matplotlib, scikit-learn e OpenPyXL.
+- Laboratório Blender: geração de scripts bpy para primitivas; servidor MCP de planejamento opcional, conexão real não validada.
+- Motor cognitivo com recuperação lexical SQLite FTS5 e origem do conhecimento.
+- Code Studio com editor básico, Monaco local opcional, autocomplete inicial e validação Python.
+- Knowledge Factory PRO: JSON, JSONL, CSV, arquivos de código, documentação, cinco configurações Hugging Face e catálogo de 31 referências GitHub.
+- Linguagens de armazenamento e recuperação: Python, JavaScript, TypeScript, GDScript, PHP, Visual FoxPro, SQL e HTML.
+- Feedback de importação junto ao botão, contagem de novos, existentes, duplicados no lote e inválidos.
+
+## Instalação da distribuição local
+
+Extraia o pacote 2.0.2 em uma pasta de trabalho. Preserve dados.json, biblioteca.sqlite3, codigo-modelo.json e descobertas.jsonl ao atualizar.
+
+```powershell
+python -m pip install -r requirements-academy.txt
+python app.py
+```
+
+Abra http://127.0.0.1:8765. O servidor destina-se ao uso local; não exponha à internet.
+
+Para downloads Hugging Face, instale opcionalmente `python -m pip install datasets`. Para Monaco, instale Node.js/npm e execute `powershell -ExecutionPolicy Bypass -File .\instalar-monaco.ps1`. O editor básico funciona sem Monaco.
+
+## Primeiro teste: ensinar e recuperar Visual FoxPro
+
+No menu 15, clique em **Carregar exemplo pronto**, confirme autorização, valide e salve na memória. No menu 01, selecione o motor cognitivo e pergunte: "Como localizar um cliente no FoxPro?".
+
+A versão local recuperou o exemplo:
+
+```foxpro
+LOCATE FOR codigo = 123
+IF FOUND()
+    ? nome
+ENDIF
+```
+
+O teste com uma paráfrase apresentou cobertura e score de 0,5. É recuperação textual, não geração autônoma de código nem prova de correção funcional.
+
+## Testes e limitações
+
+```powershell
+python -m unittest discover -v
+node test_knowledge_ui.cjs
+```
+
+A distribuição local passou em 57 testes Python e 6 cenários JavaScript com DOM simulado. O autor confirmou o feedback SQLite (5 registros existentes) e recuperação no chat. Os 1.000 exercícios curriculares avaliam um catálogo de operações conhecidas; não demonstram domínio geral da programação. O navegador Windows completo, os downloads remotos e a conexão real Blender/MCP não foram validados integralmente. Não há Transformer próprio nem execução automática de código externo.
+
+Não publique dados pessoais, modelos treinados, tokens, certificados, bancos SQLite ou relatórios privados. Revise as licenças dos datasets e repositórios externos.
+
+## Histórico e documentação anterior
+
 **Assistente Virtual Evolutiva | Training Studio 0.6.0**
 
 Projeto educacional de inteligência artificial local, criado para estudar e implementar algoritmos de aprendizado de máquina em Python, HTML, CSS e JavaScript.
