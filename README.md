@@ -9,11 +9,37 @@ Assistente Virtual Evolutiva · Laboratório de IA local e híbrida · Python, H
 **Autor:** Walney Moreira Klein — walneyk@hotmail.com  
 **Licença do código original:** MIT. Os modelos externos mantêm suas próprias licenças e autoria.
 
-## 📦 Download
+## 📦 Download — Release 4.0.2
 
-[Acessar Releases](https://github.com/WalneyNF/E.V.A./releases)
+[![Download da EVA](https://img.shields.io/badge/Download-EVA%204.0.2-14966b?style=for-the-badge&logo=github)](https://github.com/WalneyNF/E.V.A./releases/tag/4.0.2)
 
-O pacote preparado para esta versão é **WMK-EVA-Training-Studio-4.2.0.zip** (171 arquivos). A publicação do ZIP em Assets da release v4.2.0 ainda depende do upload pelo autor. Não confunda o pacote de distribuição com o ZIP automático Source code.
+**[Baixar a EVA na Release 4.0.2](https://github.com/WalneyNF/E.V.A./releases/tag/4.0.2)** · [Todas as versões](https://github.com/WalneyNF/E.V.A./releases)
+
+A distribuição foi publicada pelo autor na Release de tag `4.0.2`. O pacote desenvolvido nesta etapa possui versão interna **4.2.0** (Identidade, Parâmetros e Segurança), com 171 arquivos de programa, exemplos, testes e documentação. Procure o ZIP da distribuição na seção **Assets** da Release, não o arquivo automático **Source code (zip)**. O nome do pacote preparado é `WMK-EVA-Training-Studio-4.2.0.zip`.
+
+> A tag 4.0.2 foi confirmada no GitHub; o conteúdo do ZIP remoto não foi inspecionado. A numeração do pacote preparado e a da tag são distintas.
+
+### O que esta atualização oferece
+
+| Área | Benefício |
+|---|---|
+| Identidade | EVA reconhece a autoria do projeto e diferencia sua identidade da origem dos modelos Qwen. |
+| Parâmetros | Controle da geração de respostas com temperatura, top-p, top-k, contexto, tokens, repetição e seed. |
+| Segurança | Validação de entradas, origens HTTP, provedores e caminhos de arquivos; SQL temporário com limites. |
+| Aprendizagem | Treinamento incremental do aluno GRU, checkpoints e reaproveitamento de conhecimentos autorizados da biblioteca. |
+| Programação | Blocos de código, cópia, editor e validação sintática Python. |
+| Ollama | Modelfile personalizado e manual para criar, inspecionar e atualizar modelos locais. |
+| Documentação | Cinco manuais técnicos em português, mais guias de instalação e testes. |
+
+### Primeiro acesso
+
+1. Abra a [Release 4.0.2](https://github.com/WalneyNF/E.V.A./releases/tag/4.0.2).
+2. Baixe o pacote ZIP anexado em Assets e extraia em uma pasta própria.
+3. Abra o PowerShell na pasta extraída e execute `python app.py`.
+4. Acesse http://127.0.0.1:8765.
+5. Consulte os manuais em `web/docs/` para configurar os modelos, parâmetros, segurança e treinamento.
+
+Caso já tenha uma instalação, faça backup integral antes de atualizar e preserve os bancos e pesos locais.
 
 ## Novidades da 4.2.0
 
@@ -89,7 +115,7 @@ Na distribuição 4.2.0: 228 testes Python executados, 226 aprovados, 2 ignorado
 
 ## Publicação e contribuições
 
-O ZIP inclui PUBLICAR-4.2.0.md e RELEASE-4.2.0.md para orientar o envio dos fontes e da release. A árvore main ainda não contém necessariamente todos os fontes atuais. Preserve as atribuições e licenças de terceiros.
+O ZIP inclui PUBLICAR-4.2.0.md e RELEASE-4.2.0.md para orientar o envio dos fontes. A distribuição está anunciada na [Release 4.0.2](https://github.com/WalneyNF/E.V.A./releases/tag/4.0.2). A árvore main ainda não contém necessariamente todos os fontes atuais. Preserve as atribuições e licenças de terceiros.
 
 <details>
 <summary>Histórico das versões anteriores</summary>
