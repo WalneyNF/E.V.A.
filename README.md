@@ -7,7 +7,13 @@
 **Autor:** Walney Moreira Klein — walneyk@hotmail.com  
 **Licença do código original:** MIT.
 
-> Estado da publicação: a distribuição local 2.0.2 foi construída e testada. O envio integral dos seus 59 arquivos ao GitHub ainda está pendente. Este README não implica que os fontes da versão atual já estejam disponíveis neste repositório.
+## 📦 Download — versão 2.0.2
+
+[**Acessar os Releases e baixar WMK-EVA-Training-Studio-2.0.2.zip**](https://github.com/WalneyNF/E.V.A./releases)
+
+O pacote ZIP foi disponibilizado pelo autor na seção Releases. É a distribuição para instalação e testes locais, com os fontes da aplicação, exemplos, testes automatizados e documentação HTML. Na página de releases, escolha o arquivo `WMK-EVA-Training-Studio-2.0.2.zip`, na seção Assets, e não o arquivo automático Source code (zip) do GitHub: a árvore principal ainda não contém todos os fontes da distribuição.
+
+> O arquivo da release foi informado pelo autor; seu conteúdo remoto não foi inspecionado nesta atualização do README.
 
 ## Recursos da distribuição 2.0.2
 
@@ -23,7 +29,7 @@
 
 ## Instalação da distribuição local
 
-Extraia o pacote 2.0.2 em uma pasta de trabalho. Preserve dados.json, biblioteca.sqlite3, codigo-modelo.json e descobertas.jsonl ao atualizar.
+Baixe o ZIP em [Releases](https://github.com/WalneyNF/E.V.A./releases), extraia todo o conteúdo em uma pasta de trabalho e abra o PowerShell nessa pasta. Preserve dados.json, biblioteca.sqlite3, codigo-modelo.json e descobertas.jsonl ao atualizar.
 
 ```powershell
 python -m pip install -r requirements-academy.txt
@@ -33,6 +39,30 @@ python app.py
 Abra http://127.0.0.1:8765. O servidor destina-se ao uso local; não exponha à internet.
 
 Para downloads Hugging Face, instale opcionalmente `python -m pip install datasets`. Para Monaco, instale Node.js/npm e execute `powershell -ExecutionPolicy Bypass -File .\instalar-monaco.ps1`. O editor básico funciona sem Monaco.
+
+## 📚 Documentação e roteiro de estudos
+
+A documentação está organizada em dois conjuntos:
+
+- **[Academia online — índice de manuais](manuais/index.html)**: material histórico sobre instalação, memória, classificação de intenções, tokens, matemática e avaliação.
+- **[Roadmap científico](roadmap.html)** e **[Histórico de versões](CHANGELOG.md)**: evolução experimental do projeto.
+- **Manuais da distribuição 2.0.2:** depois de extrair o ZIP, consulte a pasta `web/docs/` e os links de ajuda disponíveis nos módulos da aplicação. Incluem materiais sobre aprendizado de código, síntese de algoritmos, laboratório avançado, Blender/MCP e importação de conhecimentos.
+
+### Roteiro recomendado
+
+| Etapa | Módulo | Objetivo |
+|---|---|---|
+| 1 | 01 — Conversar / testar | Comparar o motor cognitivo e o classificador |
+| 2 | 15 — Knowledge Factory PRO | Importar, validar e salvar conhecimentos |
+| 3 | 01 — Conversar / testar | Consultar o conhecimento recém-importado |
+| 4 | 14 — Code Studio / Monaco | Abrir, editar e validar códigos Python |
+| 5 | 09 e 10 — Escola e descoberta | Estudar N-grams, tokens e síntese |
+| 6 | 11 e 12 — Academia e laboratório | Avaliar os 1.000 exercícios e analisar padrões |
+| 7 | 13 — Blender MCP | Gerar scripts bpy e estudar ferramentas MCP |
+
+### Atualização sem perder o aprendizado
+
+Encerre o servidor com Ctrl+C, faça backup da pasta de instalação, extraia a nova distribuição sobre a anterior e reinicie com `python app.py`. Pressione Ctrl+F5 no navegador. Preserve bancos SQLite, arquivos de memória e modelos treinados. Não execute scripts importados de terceiros sem revisar seu conteúdo.
 
 ## Primeiro teste: ensinar e recuperar Visual FoxPro
 
@@ -132,7 +162,7 @@ Dados externos conservam suas licenças e atribuições. Não publique arquivos 
 
 TF-IDF, n-grams, validação independente, calibração, NumPy, redes multicamadas, RAG e modelos generativos experimentais.
 
-**Nota de publicação:** este README inicial documenta a versão local; os arquivos-fonte e a arte da capa ainda precisam ser enviados ao repositório.
+**Nota histórica:** o pacote da versão atual é distribuído em Releases; a publicação integral dos arquivos na árvore principal ainda não foi confirmada.
 
 
 ## Academia
