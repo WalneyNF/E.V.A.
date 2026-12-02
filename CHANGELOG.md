@@ -8,7 +8,7 @@
 - Proteções HTTP locais, provedores remotos, caminhos AutoCode e SQL temporário.
 - Cinco manuais técnicos, Modelfile.eva e guias de publicação.
 - 226 testes Python aprovados, 2 ignorados; 6 cenários JS simulados.
-- Pacote preparado; upload da release pelo autor pendente.
+- [Release 4.2.0](https://github.com/WalneyNF/E.V.A./releases/tag/4.2.0) publicada pelo autor; tag confirmada, ZIP remoto não inspecionado novamente.
 
 ## 4.1.0 — Continuidade neural
 
