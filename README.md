@@ -9,15 +9,15 @@ Assistente Virtual Evolutiva · Laboratório de IA local e híbrida · Python, H
 **Autor:** Walney Moreira Klein — walneyk@hotmail.com  
 **Licença do código original:** MIT. Os modelos externos mantêm suas próprias licenças e autoria.
 
-## 📦 Download — Release 4.0.2
+## 📦 Download — Release 4.2.0
 
-[![Download da EVA](https://img.shields.io/badge/Download-EVA%204.0.2-14966b?style=for-the-badge&logo=github)](https://github.com/WalneyNF/E.V.A./releases/tag/4.0.2)
+[![Download da EVA](https://img.shields.io/badge/Download-EVA%204.2.0-14966b?style=for-the-badge&logo=github)](https://github.com/WalneyNF/E.V.A./releases/tag/4.2.0)
 
-**[Baixar a EVA na Release 4.0.2](https://github.com/WalneyNF/E.V.A./releases/tag/4.0.2)** · [Todas as versões](https://github.com/WalneyNF/E.V.A./releases)
+**[Baixar a EVA na Release 4.2.0](https://github.com/WalneyNF/E.V.A./releases/tag/4.2.0)** · [Todas as versões](https://github.com/WalneyNF/E.V.A./releases)
 
-A distribuição foi publicada pelo autor na Release de tag `4.0.2`. O pacote desenvolvido nesta etapa possui versão interna **4.2.0** (Identidade, Parâmetros e Segurança), com 171 arquivos de programa, exemplos, testes e documentação. Procure o ZIP da distribuição na seção **Assets** da Release, não o arquivo automático **Source code (zip)**. O nome do pacote preparado é `WMK-EVA-Training-Studio-4.2.0.zip`.
+A distribuição foi publicada pelo autor na Release de tag `4.2.0`. O pacote desenvolvido nesta etapa corresponde à versão **4.2.0** (Identidade, Parâmetros e Segurança), com 171 arquivos de programa, exemplos, testes e documentação. Procure o ZIP da distribuição na seção **Assets** da Release, não o arquivo automático **Source code (zip)**. O nome do pacote preparado é `WMK-EVA-Training-Studio-4.2.0.zip`.
 
-> A tag 4.0.2 foi confirmada no GitHub; o conteúdo do ZIP remoto não foi inspecionado. A numeração do pacote preparado e a da tag são distintas.
+> A tag 4.2.0 foi confirmada no GitHub. A integridade do pacote local foi verificada durante a preparação; o ZIP anexado remotamente não foi inspecionado novamente.
 
 ### O que esta atualização oferece
 
@@ -33,7 +33,7 @@ A distribuição foi publicada pelo autor na Release de tag `4.0.2`. O pacote de
 
 ### Primeiro acesso
 
-1. Abra a [Release 4.0.2](https://github.com/WalneyNF/E.V.A./releases/tag/4.0.2).
+1. Abra a [Release 4.2.0](https://github.com/WalneyNF/E.V.A./releases/tag/4.2.0).
 2. Baixe o pacote ZIP anexado em Assets e extraia em uma pasta própria.
 3. Abra o PowerShell na pasta extraída e execute `python app.py`.
 4. Acesse http://127.0.0.1:8765.
@@ -78,6 +78,24 @@ python app.py
 5. Menu 01: selecione Neural · modelo importado e teste "Quem é você?". Abra o painel de parâmetros e escolha o perfil equilibrado.
 6. Menu 18: importe a biblioteca autorizada e use Continuar dos pesos existentes para treinar o Student. PyTorch CPU é opcional: `powershell -ExecutionPolicy Bypass -File .\instalar-student.ps1`.
 
+## Laboratório de Chat e Agentes — contribuição do DeepSeek
+
+Bancada separada para configurar provedores, agentes especializados, prompts e comparar respostas com a EVA. Execute em um segundo PowerShell, a partir da pasta Studio:
+
+```powershell
+python -m laboratorio_chat.server
+```
+
+Abra http://127.0.0.1:8770 (a aplicação principal continua em http://127.0.0.1:8765). Manual: http://127.0.0.1:8770/docs ou `web/docs/laboratorio-chat.html`.
+
+1. Em **Provedores**, selecione Ollama, base http://127.0.0.1:11434, autorize e salve; teste conexão e liste os modelos.
+2. Em **Agentes**, crie agentes com modelo exato, prompt de sistema, prompts salvos, temperatura, contexto e limite de tokens. Comece com Qwen Coder 1.5B e Qwen3 1.7B, temperatura 0,2, contexto 4096 e saída 768.
+3. Em **Chat e testes**, escolha um agente, escreva a pergunta e envie. Para comparar, selecione até cinco agentes com Ctrl e escolha o motor da EVA.
+4. Compare qualidade, latência e truncamento; o histórico persistente guarda metadados, não a conversa completa.
+5. Exporte agentes em JSON se desejar preservar ou compartilhar suas configurações (revise os prompts antes de publicar).
+
+O cadastro de agentes não treina pesos. O laboratório possui API para top-p, top-k, repetição, seed e stop, mas a interface atual ainda não expõe todos esses controles. A comparação é sequencial e não há streaming nem avaliação automática. O servidor não possui autenticação; mantenha apenas em localhost. Provedores externos podem receber o conteúdo enviado; nunca inclua segredos.
+
 ## Ollama
 
 ```powershell
@@ -115,7 +133,7 @@ Na distribuição 4.2.0: 228 testes Python executados, 226 aprovados, 2 ignorado
 
 ## Publicação e contribuições
 
-O ZIP inclui PUBLICAR-4.2.0.md e RELEASE-4.2.0.md para orientar o envio dos fontes. A distribuição está anunciada na [Release 4.0.2](https://github.com/WalneyNF/E.V.A./releases/tag/4.0.2). A árvore main ainda não contém necessariamente todos os fontes atuais. Preserve as atribuições e licenças de terceiros.
+O ZIP inclui PUBLICAR-4.2.0.md e RELEASE-4.2.0.md para orientar o envio dos fontes. A distribuição está anunciada na [Release 4.2.0](https://github.com/WalneyNF/E.V.A./releases/tag/4.2.0). A árvore main ainda não contém necessariamente todos os fontes atuais. Preserve as atribuições e licenças de terceiros.
 
 <details>
 <summary>Histórico das versões anteriores</summary>
