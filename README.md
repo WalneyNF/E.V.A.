@@ -94,7 +94,7 @@ Abra http://127.0.0.1:8770 (a aplicação principal continua em http://127.0.0.1
 4. Compare qualidade, latência e truncamento; o histórico persistente guarda metadados, não a conversa completa.
 5. Exporte agentes em JSON se desejar preservar ou compartilhar suas configurações (revise os prompts antes de publicar).
 
-O cadastro de agentes não treina pesos. O laboratório possui API para top-p, top-k, repetição, seed e stop, mas a interface atual ainda não expõe todos esses controles. A comparação é sequencial e não há streaming nem avaliação automática. O servidor não possui autenticação; mantenha apenas em localhost. Provedores externos podem receber o conteúdo enviado; nunca inclua segredos.
+O cadastro de agentes não treina pesos. O laboratório possui API para top-p, top-k, repetição, seed e stop, mas a interface atual ainda não expõe todos esses controles. A comparação usa ThreadPoolExecutor para consultas concorrentes; o Ollama pode enfileirar as solicitações conforme seus recursos. Não há streaming nem avaliação automática. Em computadores modestos, comece com apenas um ou dois agentes. O servidor não possui autenticação; mantenha apenas em localhost. Provedores externos podem receber o conteúdo enviado; nunca inclua segredos.
 
 ## Ollama
 
