@@ -2,6 +2,98 @@
 
 # E.V.A. — Evolutionary Virtual Assistant
 
+**Versão 4.2.0 — Identidade, Parâmetros e Segurança**
+
+Assistente Virtual Evolutiva · Laboratório de IA local e híbrida · Python, HTML, CSS e JavaScript.
+
+**Autor:** Walney Moreira Klein — walneyk@hotmail.com  
+**Licença do código original:** MIT. Os modelos externos mantêm suas próprias licenças e autoria.
+
+## 📦 Download
+
+[Acessar Releases](https://github.com/WalneyNF/E.V.A./releases)
+
+O pacote preparado para esta versão é **WMK-EVA-Training-Studio-4.2.0.zip** (171 arquivos). A publicação do ZIP em Assets da release v4.2.0 ainda depende do upload pelo autor. Não confunda o pacote de distribuição com o ZIP automático Source code.
+
+## Novidades da 4.2.0
+
+- Identidade oficial compartilhada pelos motores: autoria da EVA separada da autoria dos modelos externos.
+- Temperatura, contexto, limite de saída, top-p, top-k, penalidade de repetição e seed configuráveis. Perfis equilibrado, código preciso e criativo.
+- Validação de parâmetros no servidor, rejeição de valores inválidos, limpeza de blocos think, aviso de truncamento, diagnóstico de identidade e análise sintática Python sem execução.
+- Blocos de código separados, cópia, encaminhamento ao editor e diagnóstico de parâmetros aplicados.
+- Proteções locais de Host/Origin, JSON obrigatório em POST, bloqueio de redirecionamentos HTTP, validação de provedores remotos e restrição de arquivos do AutoCode.
+- SQL em memória com authorizer, limites de tempo e tamanho.
+- Cinco novos manuais HTML e Modelfile.eva para configurar o Ollama.
+- Preserva a base 4.0 ampliada com contribuições do DeepSeek e as melhorias 4.1.0: Student incremental, checkpoints, importação da biblioteca, novas tentativas de coleta e correções de navegação.
+
+## Arquitetura
+
+| Motor | Finalidade |
+|---|---|
+| Softmax | Classificação de intenções; 313.257 parâmetros no experimento do autor |
+| Cognitivo | Recuperação lexical de conhecimentos SQLite |
+| Neural importado | Inferência com Qwen via Ollama; o modelo registrado possui 1.543.714.304 parâmetros |
+| EVA Student | GRU experimental com 124.676 pesos treináveis próprios, inferência offline |
+| Provedores e agentes | Orquestração local e externa autorizada |
+
+A aplicação inclui Teacher Studio, Knowledge Factory, EVA Feed, AutoCode, Monaco opcional, Test Lab, Skills, RAG, MCP e laboratório de chat. Copiar um modelo Ollama ou mudar o prompt não altera seus pesos. O Student realiza aprendizagem por sequências, mas não equivale a um LLM de bilhões de parâmetros.
+
+## Instalar ou atualizar
+
+1. Encerre o servidor com Ctrl+C e faça backup integral da pasta Studio.
+2. Extraia o pacote de distribuição sobre os arquivos de programa. Preserve bancos, corpus, pesos, configurações e provedores.
+3. Execute:
+
+```powershell
+python app.py
+```
+
+4. Abra http://127.0.0.1:8765 e pressione Ctrl+F5.
+5. Menu 01: selecione Neural · modelo importado e teste "Quem é você?". Abra o painel de parâmetros e escolha o perfil equilibrado.
+6. Menu 18: importe a biblioteca autorizada e use Continuar dos pesos existentes para treinar o Student. PyTorch CPU é opcional: `powershell -ExecutionPolicy Bypass -File .\instalar-student.ps1`.
+
+## Ollama
+
+```powershell
+ollama list
+ollama show --modelfile eva-neural:local
+ollama create eva-personalizada:4.2.0 -f .\Modelfile.eva
+ollama run eva-personalizada:4.2.0 "Quem é você?"
+```
+
+O último tag é opcional, requer o Qwen Coder 1.5B instalado e pode ser selecionado no provedor do laboratório. Não substitui o alias registrado pelo menu 17. Atualizar Python/HTML/JS não exige recriar o modelo Ollama; modificar o Modelfile exige criar nova configuração. Pesos GRU .pt não são diretamente importáveis pelo Ollama.
+
+## 📚 Documentação técnica
+
+Os manuais novos acompanham o pacote 4.2.0 em `web/docs/`, acessíveis pelo painel de parâmetros no menu 01:
+
+| Arquivo | Conteúdo |
+|---|---|
+| parametros-neurais.html | Pesos, hiperparâmetros, inferência, limites e perfis |
+| seguranca-e-filtros.html | Proteções, filtros e limites de segurança |
+| identidade.html | Autoria e comportamento institucional |
+| ollama-modelos.html | Importação, Modelfile, atualização e testes |
+| proximos-passos.html | Benchmark e roadmap técnico |
+| student.html | Coleta, treinamento e checkpoints |
+
+Consulte ainda [Academia histórica](manuais/index.html), [Roadmap histórico](roadmap.html) e [Histórico](CHANGELOG.md).
+
+## Testes
+
+```powershell
+python -m unittest discover -v
+node test_knowledge_ui.cjs
+```
+
+Na distribuição 4.2.0: 228 testes Python executados, 226 aprovados, 2 ignorados por SDK MCP ausente; 6 cenários JavaScript simulados. Ollama real e navegador Windows ainda precisam de validação. Proteções são parciais; o sandbox não fornece isolamento forte. Não exponha os servidores à internet, não execute código não confiável e não publique segredos, bancos, corpus ou pesos pessoais.
+
+## Publicação e contribuições
+
+O ZIP inclui PUBLICAR-4.2.0.md e RELEASE-4.2.0.md para orientar o envio dos fontes e da release. A árvore main ainda não contém necessariamente todos os fontes atuais. Preserve as atribuições e licenças de terceiros.
+
+<details>
+<summary>Histórico das versões anteriores</summary>
+
 **Assistente Virtual Evolutiva | Cognitive Intelligence Studio 2.0.2**
 
 **Autor:** Walney Moreira Klein — walneyk@hotmail.com  
@@ -170,3 +262,6 @@ TF-IDF, n-grams, validação independente, calibração, NumPy, redes multicamad
 [Índice dos manuais](manuais/index.html) · [Roadmap científico](roadmap.html) · [Histórico](CHANGELOG.md)
 
 A identidade vetorial é uma recriação da marca; a capa PNG original permanece pendente de transferência.
+
+
+</details>
