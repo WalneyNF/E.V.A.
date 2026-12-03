@@ -2,6 +2,78 @@
 
 # E.V.A. — Evolutionary Virtual Assistant
 
+**Versão 9.7.0 — Radio Explorer Edition | 03/12/2026**
+
+Assistente Virtual Evolutiva — laboratório educacional de inteligência artificial, programação, produção sonora, radiodifusão e experimentação tecnológica.
+
+**Desenvolvimento:** Walney Moreira Klein — WMK  
+**Licença do código original:** MIT. Modelos, datasets e conteúdos de terceiros conservam suas respectivas licenças.
+
+## 🚀 Download — E.V.A. 9.7.0
+
+[![Baixar EVA 9.7.0](https://img.shields.io/badge/Download-EVA%209.7.0-14966b?style=for-the-badge&logo=github)](https://github.com/WalneyNF/E.V.A./releases/download/9.7.0/wmk_eva_9.7.0.zip)
+
+**[Download direto do ZIP](https://github.com/WalneyNF/E.V.A./releases/download/9.7.0/wmk_eva_9.7.0.zip)** · [Notas da release](https://github.com/WalneyNF/E.V.A./releases/tag/9.7.0) · [Todas as versões](https://github.com/WalneyNF/E.V.A./releases)
+
+A versão 9.7.0 foi publicada como pré-release experimental. Baixe **wmk_eva_9.7.0.zip** (21,15 MB) em Assets, não o arquivo automático Source code (zip). A árvore main pode não conter todos os fontes da distribuição. O conteúdo binário do anexo remoto não foi revalidado nesta atualização.
+
+## 📻 Conheça nossa rádio experimental
+
+[![EVA Web Radio Lab](https://img.shields.io/badge/Ouvir-EVA%20Web%20Radio%20Lab-14966b?style=for-the-badge)](https://evawebradiolab.ismyradio.com/)
+
+[**Site oficial da EVA Web Radio Lab**](https://evawebradiolab.ismyradio.com/) — transmissão experimental utilizando EVA e Caster.fm, com recepção em celular demonstrada pelo autor. A rádio pode ficar offline fora dos testes.
+
+## Novidades e laboratórios da distribuição 9.7.0
+
+| Módulo | Finalidade |
+|---|---|
+| Radio Explorer | Catálogo de 123 registros, favoritos, filtros, rádio aleatória e diário de escuta |
+| Visual Radio Player | Espectro de frequências, forma de onda e visualização circular; análise real depende da disponibilidade do áudio e de CORS |
+| Web Radio | Automação de músicas, vinhetas, spots, Hora Certa, clima e eventos |
+| Program Factory | Montagem visual de blocos e exportação de playlists JSON |
+| DAW Studio | Produção sonora multifaixas, presets e exportação |
+| Voice Studio | Gravação de voz e pacotes de locução |
+| Central Profissional | Emissoras, grade editorial, presets, roteiros e teleprompter |
+| Portal de rádio | Exemplo de site com widgets de provedores |
+| Escola EVA | Manuais, exercícios e estudo da rotina radiofônica |
+| Sports Live | Laboratório experimental de narração esportiva |
+| Training Studio | Intenções, datasets, aprendizagem e avaliação de modelos experimentais |
+
+## Instalação e primeiros testes
+
+1. Baixe o ZIP da release 9.7.0 e extraia em uma pasta própria.
+2. Consulte o README e os arquivos BAT incluídos. Instale as dependências indicadas no pacote.
+3. Na pasta da aplicação, execute o inicializador indicado ou `python app.py`.
+4. Abra http://127.0.0.1:8765/ e, se necessário, pressione Ctrl+F5.
+5. No menu principal, abra Radio Explorer e teste primeiro o visualizador com áudio local. Depois escolha uma estação.
+6. Abra EVA Web Radio, carregue a programação demonstrativa e pressione Play.
+7. Explore Program Factory, DAW, Central Profissional e os manuais.
+
+Para atualizar, faça backup integral da instalação, incluindo bancos SQLite, datasets, configurações, gravações e pesos treinados. Não substitua seus dados pessoais pelos exemplos.
+
+### Atalhos locais (com o servidor iniciado)
+
+- [Central EVA](http://127.0.0.1:8765/)
+- [Radio Explorer](http://127.0.0.1:8765/radio/explorer/)
+- [Program Factory](http://127.0.0.1:8765/radio/factory/)
+- [Central Profissional](http://127.0.0.1:8765/radio/center/)
+- [Escola de Rádio](http://127.0.0.1:8765/radio/academy/)
+- [Portal de exemplo](http://127.0.0.1:8765/radio/portal/)
+
+## Crie sua própria EVA e contribua
+
+Você pode baixar a distribuição e treinar localmente sem precisar de fork. Para desenvolver sua própria versão, utilize o botão Fork do GitHub, mantenha os créditos e compartilhe melhorias por pull requests. Importe datasets autorizados, ensine intenções, execute treinamento e avalie com exemplos independentes. Importar conhecimento não equivale a treinar pesos neurais.
+
+Não publique tokens, senhas, bancos pessoais, certificados, gravações privadas ou músicas sem autorização. O catálogo de rádios serve para escuta e estudo, não para retransmissão não autorizada. Mantenha os servidores locais protegidos; a transmissão experimental utiliza um broadcaster externo.
+
+## Próximos passos (roadmap proposto)
+
+Playlist Studio, biblioteca inteligente, AutoDJ com regras de repetição, Radio Clock, execução automática da grade semanal, mixer profissional, Voice Tracking, gestão comercial e encoder integrado. Esses itens são objetivos futuros, não funcionalidades completas da 9.7.0.
+
+---
+
+## Histórico técnico — versão 4.2.0 e anteriores
+
 **Versão 4.2.0 — Identidade, Parâmetros e Segurança**
 
 Assistente Virtual Evolutiva · Laboratório de IA local e híbrida · Python, HTML, CSS e JavaScript.
