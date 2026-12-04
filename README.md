@@ -2,14 +2,38 @@
 
 # E.V.A. — Evolutionary Virtual Assistant
 
-**Versão 9.7.0 — Radio Explorer Edition | 03/12/2026**
+**Versão 9.8.0 — Xadrez | 04/12/2026**
 
-Assistente Virtual Evolutiva — laboratório educacional de inteligência artificial, programação, produção sonora, radiodifusão e experimentação tecnológica.
+Assistente Virtual Evolutiva — laboratório educacional de inteligência artificial, programação, produção sonora, radiodifusão, xadrez e experimentação tecnológica.
 
 **Desenvolvimento:** Walney Moreira Klein — WMK  
 **Licença do código original:** MIT. Modelos, datasets e conteúdos de terceiros conservam suas respectivas licenças.
 
-## 🚀 Download — E.V.A. 9.7.0
+## ♟️ Download — E.V.A. 9.8.0 — Xadrez
+
+[![Baixar EVA 9.8.0](https://img.shields.io/badge/Download-EVA%209.8.0-14966b?style=for-the-badge&logo=github)](https://github.com/WalneyNF/E.V.A./releases/download/9.8.0/EVA_9.8.0_xadrez.zip)
+
+**[Baixar ZIP 9.8.0](https://github.com/WalneyNF/E.V.A./releases/download/9.8.0/EVA_9.8.0_xadrez.zip)** · [Notas da release](https://github.com/WalneyNF/E.V.A./releases/tag/9.8.0) · [Todas as versões](https://github.com/WalneyNF/E.V.A./releases)
+
+Pré-release experimental publicada em 04/12/2026. Pacote: `EVA_9.8.0_xadrez.zip` (50 MB). Esta edição traz a atualização do laboratório de xadrez com contribuições do DeepSeek e do Codex, conforme informado pelo autor.
+
+### Instalação e testes da edição Xadrez
+
+1. Baixe o ZIP em Assets, não o arquivo automático Source code.
+2. Extraia em uma pasta separada e preserve os dados da instalação anterior.
+3. Consulte os manuais, arquivos BAT e requisitos incluídos no pacote.
+4. Abra o laboratório de xadrez e valide partidas, personalidades, importação PGN e desempenho conforme os recursos disponíveis.
+
+**Estado da auditoria:** a publicação e os metadados do ZIP foram confirmados no GitHub; o conteúdo interno e a execução da 9.8.0 ainda não foram validados. Os itens de teste acima não constituem confirmação de funcionalidades.
+
+### Próximos passos propostos para o xadrez
+
+- Biblioteca PGN com importação individual, múltiplas partidas e ZIP.
+- Associação de partidas e parâmetros de jogo às personalidades.
+- Adversários configuráveis, partidas de avaliação e métricas de desempenho.
+- Documentação de arquitetura, CRUDs e testes em português.
+
+## 📻 Download anterior — E.V.A. 9.7.0 — Radio Explorer Edition
 
 [![Baixar EVA 9.7.0](https://img.shields.io/badge/Download-EVA%209.7.0-14966b?style=for-the-badge&logo=github)](https://github.com/WalneyNF/E.V.A./releases/download/9.7.0/wmk_eva_9.7.0.zip)
 
@@ -39,7 +63,7 @@ A versão 9.7.0 foi publicada como pré-release experimental. Baixe **wmk_eva_9.
 | Sports Live | Laboratório experimental de narração esportiva |
 | Training Studio | Intenções, datasets, aprendizagem e avaliação de modelos experimentais |
 
-## Instalação e primeiros testes
+## Instalação e primeiros testes da edição Rádio 9.7.0
 
 1. Baixe o ZIP da release 9.7.0 e extraia em uma pasta própria.
 2. Consulte o README e os arquivos BAT incluídos. Instale as dependências indicadas no pacote.
