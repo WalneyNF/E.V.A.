@@ -26,6 +26,12 @@ Pré-release experimental publicada em 04/12/2026. Pacote: `EVA_9.8.0_xadrez.zip
 
 **Estado da auditoria:** a publicação e os metadados do ZIP foram confirmados no GitHub; o conteúdo interno e a execução da 9.8.0 ainda não foram validados. Os itens de teste acima não constituem confirmação de funcionalidades.
 
+### 📚 Central de manuais
+
+- [Chess Lab 9.8.0 — instalação, Arena UCI, diagnóstico e treinamento](manuais/CHESS-LAB-9.8.0.md)
+- [Academia EVA — manuais históricos](manuais/index.html)
+- [Distribuição 9.8.0 com documentação local](https://github.com/WalneyNF/E.V.A./releases/tag/9.8.0)
+
 ### Próximos passos propostos para o xadrez
 
 - Biblioteca PGN com importação individual, múltiplas partidas e ZIP.
