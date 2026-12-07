@@ -7,7 +7,7 @@ const { spawn } = require('node:child_process');
 const ROOT = __dirname;
 const PORT = Number(process.env.PORT || 8787);
 const CONFIG_FILE = path.join(ROOT, 'config.json');
-const DEFAULT_ENGINE = 'D:\\\\arena35\\\\Engines\\\\stockfish\\\\stockfish.exe';
+const DEFAULT_ENGINE = 'D:\\arena35\\Engines\\stockfish\\stockfish.exe';
 const MIME = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.json':'application/json; charset=utf-8', '.svg':'image/svg+xml' };
 
 function readConfig() {
