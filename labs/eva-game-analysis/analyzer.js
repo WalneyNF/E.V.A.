@@ -167,7 +167,8 @@
       else if (resultTag !== '*' && evaSide) outcome = ((resultTag === '1-0' && evaSide === 'white') || (resultTag === '0-1' && evaSide === 'black')) ? 'win' : 'loss';
       const gameKey = [title, meta, sans.join(' ')].join('|');
       const records = getRecords().filter(r=>r.gameKey!==gameKey);
-      const opponentRating = Number(detail.dataset.opponentRating) || null;\n      records.push({ gameKey, generation, source, outcome, opponent:detail.dataset.opponent||'', opponentRating, acpl, errors, blunders, analyzedAt:new Date().toISOString(), depth });
+      const opponentRating = Number(detail.dataset.opponentRating) || null;
+      records.push({ gameKey, generation, source, outcome, opponent:detail.dataset.opponent||'', opponentRating, acpl, errors, blunders, analyzedAt:new Date().toISOString(), depth });
       localStorage.setItem('wmk-eva-analysis-records', JSON.stringify(records));
       renderGenerationPanel();
       status.textContent = 'Análise concluída · Stockfish · profundidade solicitada ' + depth + ' · ' + positions.length + ' posições avaliadas. Resultado salvo no histórico da geração.';
