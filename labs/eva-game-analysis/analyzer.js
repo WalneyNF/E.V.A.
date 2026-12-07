@@ -243,7 +243,7 @@
       const gameKey = [title, meta, sans.join(' ')].join('|');
       const records = getRecords().filter(r=>r.gameKey!==gameKey);
       const opponentRating = Number(detail.dataset.opponentRating) || null;
-      records.push({ gameKey, generation, source, outcome, opponent:detail.dataset.opponent||'', opponentRating, white:title.split(' × ')[0]||'', black:title.split(' × ')[1]||'', date:detail.querySelector('p.muted')?.textContent.match(/\d{4}\.\d{2}\.\d{2}/)?.[0]||'', side:evaSide, acpl, errors, blunders, analyzedAt:new Date().toISOString(), depth });
+      records.push({ gameKey, gameId:detail.dataset.gameId||'', generation, source, outcome, opponent:detail.dataset.opponent||'', opponentRating, white:title.split(' × ')[0]||'', black:title.split(' × ')[1]||'', date:detail.querySelector('p.muted')?.textContent.match(/\d{4}\.\d{2}\.\d{2}/)?.[0]||'', side:evaSide, acpl, errors, blunders, analyzedAt:new Date().toISOString(), depth });
       localStorage.setItem('wmk-eva-analysis-records', JSON.stringify(records));
       renderGenerationPanel();
       status.textContent = 'Análise concluída · Stockfish · profundidade solicitada ' + depth + ' · ' + positions.length + ' posições avaliadas. Resultado salvo no histórico da geração.';
