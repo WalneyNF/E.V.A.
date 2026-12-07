@@ -4,10 +4,12 @@ cd /d "%~dp0"
 echo ==========================================
 echo   WMK - E.V.A. GAME ANALYSIS
 echo ==========================================
-where node >nul 2>nul
+set "NODE_EXE=node"
+if exist "D:\ONE\nodejs\node.exe" set "NODE_EXE=D:\ONE\nodejs\node.exe"
+"%NODE_EXE%" --version >nul 2>nul
 if errorlevel 1 (
-  echo Node.js nao encontrado no PATH.
-  echo Instale Node.js 18 ou superior ou ajuste o PATH.
+  echo Node.js 18 ou superior nao encontrado.
+  echo Ajuste o PATH ou instale Node.js.
   pause
   exit /b 1
 )
@@ -15,7 +17,8 @@ if not exist config.json (
   copy config.example.json config.json >nul
   echo Arquivo config.json criado. Confira o caminho do Stockfish.
 )
-echo Abrindo servidor local...
+echo.
+echo Servidor local: http://127.0.0.1:8787
 start "" http://127.0.0.1:8787
-node server.js
+"%NODE_EXE%" server.js
 pause
