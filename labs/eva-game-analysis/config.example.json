@@ -1,0 +1,6 @@
+{
+  "enginePath": "D:\\engines\\stockfish19\\stockfish.exe",
+  "depth": 16,
+  "threads": 1,
+  "hash": 256
+}
