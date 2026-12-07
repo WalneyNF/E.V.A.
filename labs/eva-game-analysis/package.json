@@ -1,0 +1,12 @@
+{
+  "name": "wmk-eva-game-analysis",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Laboratório local de análise de partidas da E.V.A. com Stockfish UCI",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
