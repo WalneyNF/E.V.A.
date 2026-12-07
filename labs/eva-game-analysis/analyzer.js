@@ -260,6 +260,10 @@
   observer.observe(detail, { childList:true, subtree:true });
   renderGenerationPanel();
   addBatchPanel();
+  window.addEventListener('wmk-eva-games-updated', () => {
+    renderGenerationPanel();
+    addBatchPanel();
+  });
   health();
   setInterval(health, 10000);
 })();
