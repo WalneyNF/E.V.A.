@@ -9,6 +9,7 @@
     try { return JSON.parse(localStorage.getItem('wmk-eva-analysis-records') || '[]'); } catch { return []; }
   }
   const $ = id => document.getElementById(id);
+  let lastGameReport = '';
   function copyText(text) {
     if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
     const area=document.createElement('textarea'); area.value=text; area.style.position='fixed'; area.style.opacity='0'; document.body.appendChild(area); area.select();
@@ -218,9 +219,7 @@
         : '<p class="analysis-warning">Não foi possível identificar automaticamente qual lado é a E.V.A. Selecione Brancas ou Pretas para calcular as métricas da geração.</p>';
       results.innerHTML = '<button id="eva-copy-current" class="ghost">Copiar análise desta partida</button>' + summary + '<p class="muted">Avaliação em peões do ponto de vista das Brancas. ACPL calculado pela perda de avaliação entre a posição antes e depois de cada lance da E.V.A. Classificação experimental: imprecisão ≥50 cp, erro ≥100 cp, blunder ≥300 cp. Não representa uma nota oficial do Stockfish.</p><div class="analysis-table-wrap"><table class="analysis-table"><thead><tr><th>#</th><th>Lance</th><th>Lado</th><th>Avaliação antes</th><th>Melhor lance SF</th><th>Perda (cp)</th><th>Classificação</th></tr></thead><tbody>'+rows.map(r=>'<tr class="'+(r.isEva?'eva-row':'')+'"><td>'+r.ply+'</td><td><b>'+esc(r.san)+'</b></td><td>'+(r.mover==='white'?'Brancas':'Pretas')+(r.isEva?' · E.V.A.':'')+'</td><td>'+esc(r.eval)+'</td><td>'+esc(r.best)+'</td><td>'+(r.loss==null?'—':r.loss.toFixed(0))+'</td><td><span class="tag '+r.label[1]+'">'+r.label[0]+'</span></td></tr>').join('')+'</tbody></table></div>';
       const meta = detail.querySelector('p.muted')?.textContent || '';
-      lastGameReport = ['ANÁLISE TÉCNICA E.V.A. — PARTIDA',title,meta,'Geração: '+generation,'Origem: '+source,'Lado da E.V.A.: '+(evaSide||'não identificado'),'Resultado: '+resultTag,'Stockfish profundidade '+depth,'Lances E.V.A.: '+evaMoves,'ACPL experimental: '+(acpl==null?'—':acpl.toFixed(1)),'Imprecisões: '+inaccuracies,'Erros: '+errors,'Blunders: '+blunders,'Melhor lance encontrado: '+(evaMoves?(bestMatches/evaMoves*100).toFixed(1)+'%':'—'),'','LANCES:',...rows.map(r=>r.ply+'. '+r.mover+' '+r.san+' | melhor '+r.best+' | avaliação antes '+r.eval+' | perda cp '+(r.loss==null?'—':r.loss.toFixed(0))+' | '+r.label[0]),'','ACPL é proxy experimental, não avaliação oficial de força.'].join('\n');
-      const copyCurrent=document.getElementById('eva-copy-current');
-      if(copyCurrent)copyCurrent.onclick=()=>copyText(lastGameReport).then(()=>copyCurrent.textContent='Copiado!').catch(()=>copyCurrent.textContent='Falha ao copiar');
+
 
       const generation = detail.dataset.generation || ((meta.match(/\bG\d+\b/i) || ['G009'])[0].toUpperCase());
       const source = detail.dataset.source || (/FlyOrDie/i.test(meta) ? 'FlyOrDie' : /Arena Chess/i.test(meta) ? 'Arena Chess' : 'Outra');
@@ -228,6 +227,9 @@
       let outcome = 'unknown';
       if (resultTag === '1/2-1/2') outcome = 'draw';
       else if (resultTag !== '*' && evaSide) outcome = ((resultTag === '1-0' && evaSide === 'white') || (resultTag === '0-1' && evaSide === 'black')) ? 'win' : 'loss';
+      lastGameReport = ['ANÁLISE TÉCNICA E.V.A. — PARTIDA',title,meta,'Geração: '+generation,'Origem: '+source,'Lado da E.V.A.: '+(evaSide||'não identificado'),'Resultado: '+resultTag,'Stockfish profundidade '+depth,'Lances E.V.A.: '+evaMoves,'ACPL experimental: '+(acpl==null?'—':acpl.toFixed(1)),'Imprecisões: '+inaccuracies,'Erros: '+errors,'Blunders: '+blunders,'Melhor lance encontrado: '+(evaMoves?(bestMatches/evaMoves*100).toFixed(1)+'%':'—'),'','LANCES:',...rows.map(r=>r.ply+'. '+r.mover+' '+r.san+' | melhor '+r.best+' | avaliação antes '+r.eval+' | perda cp '+(r.loss==null?'—':r.loss.toFixed(0))+' | '+r.label[0]),'','ACPL é proxy experimental, não avaliação oficial de força.'].join('\n');
+      const copyCurrent=document.getElementById('eva-copy-current');
+      if(copyCurrent)copyCurrent.onclick=()=>copyText(lastGameReport).then(()=>copyCurrent.textContent='Copiado!').catch(()=>copyCurrent.textContent='Falha ao copiar');
       const gameKey = [title, meta, sans.join(' ')].join('|');
       const records = getRecords().filter(r=>r.gameKey!==gameKey);
       const opponentRating = Number(detail.dataset.opponentRating) || null;
