@@ -60,11 +60,11 @@
   function copyBatchReport(){
     const generation=$('batch-generation').value,source=$('batch-source').value;
     const all=window.WMK_EVA?window.WMK_EVA.getGames().filter(g=>(g.generation||'G009')===generation&&(!source||(g.source||'Outra')===source)):[],records=getRecords().filter(r=>r.generation===generation&&(!source||r.source===source));
-    const analyzedKeys=new Set(records.map(r=>[r.opponent,r.date].join('|'))),wins=records.filter(r=>r.outcome==='win').length,draws=records.filter(r=>r.outcome==='draw').length,losses=records.filter(r=>r.outcome==='loss').length,valid=records.filter(r=>Number.isFinite(r.acpl)),avg=valid.length?valid.reduce((a,r)=>a+r.acpl,0)/valid.length:null;
+    const analyzedKeys=new Set(records.map(r=>[r.opponent,r.date,r.white,r.black].join('|'))),wins=records.filter(r=>r.outcome==='win').length,draws=records.filter(r=>r.outcome==='draw').length,losses=records.filter(r=>r.outcome==='loss').length,valid=records.filter(r=>Number.isFinite(r.acpl)),avg=valid.length?valid.reduce((a,r)=>a+r.acpl,0)/valid.length:null;
     const depths=[...new Set(records.map(r=>r.depth))].sort((a,b)=>a-b);
     let eloText='Rating operacional: não configurado.';
     try{
-      const cfg=JSON.parse(localStorage.getItem('wmk-eva-rating-studio-v1')||'{}'),profile=(cfg.profiles||{})[generation+'|'+(source||all[0]?.source||'Outra')];
+      const cfg=JSON.parse(localStorage.getItem('wmk-eva-rating-studio-v1')||'{}'),profile=source?(cfg.profiles||{})[generation+'|'+source]:null;
       if(profile){
         const rated=all.filter(g=>profile.trustPgn&&Number.isFinite(Number(g.rating))&&Number(g.rating)>=100&&Number(g.rating)<=4000&&['win','draw','loss'].includes(g.outcome)&&g.side);
         let current=Number(profile.seed)||1500;const k=Number(profile.k)||32;
