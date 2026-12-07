@@ -34,6 +34,25 @@ Laboratório local para importar PGNs, revisar partidas e analisar posições co
 
 O ACPL desta versão é uma aproximação pela diferença entre avaliações antes/depois do lance, não um relatório oficial do Stockfish. Os limiares de 50/100/300 centipawns são convenções experimentais. Resultados dependem da versão, profundidade e configuração do motor.
 
+### Análise em lote e relatório para o ChatGPT
+
+O painel **Análise em lote · geração completa** permite escolher geração, origem e profundidade, e executar o Stockfish sequencialmente em todas as partidas importadas daquele grupo. O sistema evita repetir partidas já analisadas na mesma profundidade, salvo quando a opção de reanálise é marcada. A análise é sequencial porque o servidor mantém um processo UCI local; não inicia dezenas de motores em paralelo.
+
+Cada jogo pode levar de segundos a vários minutos, dependendo do número de posições, profundidade, hardware e versão do Stockfish. Comece com profundidade 12 para validar um lote pequeno e depois use 16. Profundidades 20/24 podem demorar bastante. Não feche a página durante o lote.
+
+- **Copiar análise desta partida:** copia os dados gerais e a tabela lance a lance da partida aberta.
+- **Copiar relatório para ChatGPT:** copia resumo do grupo, partidas importadas/analisadas, resultados, ACPL, erros, blunders e identificação das partidas.
+- O relatório é texto simples para colar diretamente na conversa. Ele não substitui os PGNs; envie também os PGNs relevantes quando quiser uma auditoria detalhada de lances.
+
+### Quantas partidas analisar?
+
+- 10–20 partidas: validar funcionamento e detectar problemas óbvios; amostra insuficiente para avaliar força.
+- 30–50 partidas: tendência preliminar, ainda sujeita a grande variação por adversários, aberturas e cores.
+- 100 ou mais: base mais útil para comparar gerações, desde que os adversários e condições sejam comparáveis.
+- Não existe número mágico: 100 partidas contra adversários desconhecidos ou com ratings de escalas misturadas continuam sem produzir Elo confiável.
+
+Para comparar gerações, use o mesmo pool de adversários, ritmo de jogo, cores equilibradas e configurações. Separe partidas humanas de partidas contra engines.
+
 ### Calculadora Elo por partida
 
 A calculadora aplica a fórmula Elo:
