@@ -6,7 +6,7 @@ Laboratório local para estudar partidas da E.V.A. por geração, usando Stockfi
 
 - Windows 10/11.
 - Node.js 18 ou superior (sem dependências npm externas).
-- Stockfish para Windows (executável UCI). O caminho padrão configurado é `D:\arena35\Engines\stockfish\stockfish.exe`.
+- Stockfish para Windows (executável UCI). O caminho padrão configurado é `D:\engines\stockfish19\stockfish.exe`.
 
 ## Iniciar
 
@@ -37,7 +37,19 @@ Laboratório local para estudar partidas da E.V.A. por geração, usando Stockfi
 
 Esses limites são critérios experimentais deste laboratório, não uma classificação oficial universal. A avaliação depende da versão do Stockfish, profundidade, hardware e posição. Posições com mate podem não produzir perda em centipawns e ficam fora do ACPL.
 
-## Elo experimental e avaliação da geração\n\nO painel calcula um Elo estimado separadamente por geração e origem. Para cada partida, usa o rating do adversário que veio nas tags `WhiteElo`/`BlackElo` do PGN, desde que o lado da E.V.A. tenha sido identificado. A fórmula atual usa a média dos ratings dos adversários e o score agregado com suavização: `p = (pontos + 0,5) / (partidas_com_rating + 1)` e `Elo = rating_médio_adversários + 400 × log10(p / (1-p))`. Isso evita valores infinitos em séries curtas, mas não substitui um modelo de rating com adversários calibrados, intervalos de confiança e partidas suficientes. O número informado no PGN pode ser configurado/manualmente atribuído; confirme sua origem antes de tratá-lo como rating real.\n\nPara avaliar uma geração, não olhe apenas o Elo: acompanhe ACPL, erros/blunders por lance, score, taxa de melhor lance, desempenho por cor, abertura e ritmo. Compare gerações com o mesmo Stockfish 19, profundidade, Hash, Threads, controle de tempo e conjunto de adversários. Como referência operacional, procure pelo menos 30–50 partidas por geração para tendências preliminares e 100 ou mais para análises mais estáveis. Não misture partidas FlyOrDie e Arena Chess.\n\n## Como usar para comparar gerações
+## Elo experimental e avaliação da geração
+
+O painel calcula um Elo estimado separadamente por geração e origem. Para cada partida, usa o rating do adversário que veio nas tags `WhiteElo`/`BlackElo` do PGN, desde que o lado da E.V.A. tenha sido identificado. A fórmula atual usa a média dos ratings dos adversários e o score agregado com suavização: `p = (pontos + 0,5) / (partidas_com_rating + 1)` e `Elo = rating_médio_adversários + 400 × log10(p / (1-p))`. Isso evita valores infinitos em séries curtas, mas não substitui um modelo de rating com adversários calibrados, intervalos de confiança e partidas suficientes. O número informado no PGN pode ser configurado/manualmente atribuído; confirme sua origem antes de tratá-lo como rating real.
+
+Para avaliar uma geração, não olhe apenas o Elo: acompanhe ACPL, erros/blunders por lance, score, taxa de melhor lance, desempenho por cor, abertura e ritmo. Compare gerações com o mesmo Stockfish 19, profundidade, Hash, Threads, controle de tempo e conjunto de adversários. Como referência operacional, procure pelo menos 30–50 partidas por geração para tendências preliminares e 100 ou mais para análises mais estáveis. Não misture partidas FlyOrDie e Arena Chess.
+
+## Elo experimental e avaliação da geração
+
+O painel calcula um Elo estimado separadamente por geração e origem. Para cada partida, usa o rating do adversário que veio nas tags `WhiteElo`/`BlackElo` do PGN, desde que o lado da E.V.A. tenha sido identificado. A fórmula atual usa a média dos ratings dos adversários e o score agregado com suavização: `p = (pontos + 0,5) / (partidas_com_rating + 1)` e `Elo = rating_médio_adversários + 400 × log10(p / (1-p))`. Isso evita valores infinitos em séries curtas, mas não substitui um modelo de rating com adversários calibrados, intervalos de confiança e partidas suficientes. O número informado no PGN pode ser configurado/manualmente atribuído; confirme sua origem antes de tratá-lo como rating real.
+
+Para avaliar uma geração, não olhe apenas o Elo: acompanhe ACPL, erros/blunders por lance, score, taxa de melhor lance, desempenho por cor, abertura e ritmo. Compare gerações com o mesmo Stockfish 19, profundidade, Hash, Threads, controle de tempo e conjunto de adversários. Como referência operacional, procure pelo menos 30–50 partidas por geração para tendências preliminares e 100 ou mais para análises mais estáveis. Não misture partidas FlyOrDie e Arena Chess.
+
+## Como usar para comparar gerações
 
 1. Configure a geração padrão como `G009` antes de importar partidas dessa geração.
 2. Confirme se o nome da E.V.A. e a cor jogada foram reconhecidos corretamente.
