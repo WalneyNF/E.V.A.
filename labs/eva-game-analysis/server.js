@@ -41,19 +41,28 @@ function parseInfo(line, latest) {
   if (cp || mate) return { depth, scoreCp: cp ? Number(cp[1]) : null, mate: mate ? Number(mate[1]) : null, pv: pv ? pv[1].trim() : latest.pv || '' };
   return { ...latest, depth };
 }
-function analyzeFen(enginePath, fen, options) {
+function analyzeMany(fens, options) {
   return new Promise((resolve, reject) => {
-    if (!fs.existsSync(enginePath)) return reject(new Error('Stockfish não encontrado: ' + enginePath));
-    const child = spawn(enginePath, [], { windowsHide:true, stdio:['pipe','pipe','pipe'] });
-    let buffer = '', latest = { depth:0, scoreCp:null, mate:null, pv:'' }, bestmove = null, stage = 'uci';
-    let settled = false;
-    const timer = setTimeout(() => finish(new Error('Tempo limite excedido pelo Stockfish.')), 45000);
+    if (!fs.existsSync(options.enginePath)) return reject(new Error('Stockfish não encontrado: ' + options.enginePath));
+    const child = spawn(options.enginePath, [], { windowsHide:true, stdio:['pipe','pipe','pipe'] });
+    let buffer = '', stage = 'uci', index = 0, latest = { depth:0, scoreCp:null, mate:null, pv:'' };
+    let results = [], settled = false, timer;
+    function armTimeout() {
+      clearTimeout(timer);
+      timer = setTimeout(() => finish(new Error('Tempo limite excedido pelo Stockfish na posição ' + (index+1) + '.')), 60000);
+    }
     function finish(err, value) {
       if (settled) return; settled = true; clearTimeout(timer);
       try { child.kill(); } catch {}
       err ? reject(err) : resolve(value);
     }
     function command(s) { child.stdin.write(s + '\n'); }
+    function searchCurrent() {
+      latest = { depth:0, scoreCp:null, mate:null, pv:'' };
+      stage = 'search'; armTimeout();
+      command('position fen ' + fens[index]);
+      command('go depth ' + options.depth);
+    }
     child.stdout.on('data', chunk => {
       buffer += chunk.toString();
       const lines = buffer.split(/\r?\n/); buffer = lines.pop();
@@ -61,12 +70,15 @@ function analyzeFen(enginePath, fen, options) {
         if (line === 'uciok' && stage === 'uci') {
           stage = 'ready'; command('setoption name Threads value ' + options.threads); command('setoption name Hash value ' + options.hash); command('isready');
         } else if (line === 'readyok' && stage === 'ready') {
-          stage = 'search'; command('position fen ' + fen); command('go depth ' + options.depth);
+          searchCurrent();
         } else if (stage === 'search') {
           latest = parseInfo(line, latest);
           if (line.startsWith('bestmove ')) {
-            bestmove = line.split(/\s+/)[1] || null;
-            finish(null, { fen, depth:latest.depth, scoreCp:latest.scoreCp, mate:latest.mate, pv:latest.pv, bestmove });
+            const bestmove = line.split(/\s+/)[1] || null;
+            results.push({ fen:fens[index], depth:latest.depth, scoreCp:latest.scoreCp, mate:latest.mate, pv:latest.pv, bestmove });
+            index++;
+            if (index >= fens.length) finish(null, results);
+            else searchCurrent();
           }
         }
       }
@@ -74,15 +86,9 @@ function analyzeFen(enginePath, fen, options) {
     child.stderr.on('data', () => {});
     child.on('error', err => finish(new Error('Falha ao iniciar Stockfish: ' + err.message)));
     child.on('exit', code => { if (!settled) finish(new Error('Stockfish encerrou inesperadamente (código ' + code + ').')); });
+    armTimeout();
     command('uci');
   });
-}
-async function analyzeMany(fens, options) {
-  const results = [];
-  for (let i=0;i<fens.length;i++) {
-    results.push(await analyzeFen(options.enginePath, fens[i], options));
-  }
-  return results;
 }
 const server = http.createServer(async (req, res) => {
   if (req.method === 'OPTIONS') { res.writeHead(204, { 'access-control-allow-origin':'http://127.0.0.1:'+PORT, 'access-control-allow-methods':'GET,POST,OPTIONS', 'access-control-allow-headers':'content-type' }); return res.end(); }
