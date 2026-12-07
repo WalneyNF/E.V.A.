@@ -43,12 +43,6 @@ O painel calcula um Elo estimado separadamente por geração e origem. Para cada
 
 Para avaliar uma geração, não olhe apenas o Elo: acompanhe ACPL, erros/blunders por lance, score, taxa de melhor lance, desempenho por cor, abertura e ritmo. Compare gerações com o mesmo Stockfish 19, profundidade, Hash, Threads, controle de tempo e conjunto de adversários. Como referência operacional, procure pelo menos 30–50 partidas por geração para tendências preliminares e 100 ou mais para análises mais estáveis. Não misture partidas FlyOrDie e Arena Chess.
 
-## Elo experimental e avaliação da geração
-
-O painel calcula um Elo estimado separadamente por geração e origem. Para cada partida, usa o rating do adversário que veio nas tags `WhiteElo`/`BlackElo` do PGN, desde que o lado da E.V.A. tenha sido identificado. A fórmula atual usa a média dos ratings dos adversários e o score agregado com suavização: `p = (pontos + 0,5) / (partidas_com_rating + 1)` e `Elo = rating_médio_adversários + 400 × log10(p / (1-p))`. Isso evita valores infinitos em séries curtas, mas não substitui um modelo de rating com adversários calibrados, intervalos de confiança e partidas suficientes. O número informado no PGN pode ser configurado/manualmente atribuído; confirme sua origem antes de tratá-lo como rating real.
-
-Para avaliar uma geração, não olhe apenas o Elo: acompanhe ACPL, erros/blunders por lance, score, taxa de melhor lance, desempenho por cor, abertura e ritmo. Compare gerações com o mesmo Stockfish 19, profundidade, Hash, Threads, controle de tempo e conjunto de adversários. Como referência operacional, procure pelo menos 30–50 partidas por geração para tendências preliminares e 100 ou mais para análises mais estáveis. Não misture partidas FlyOrDie e Arena Chess.
-
 ## Como usar para comparar gerações
 
 1. Configure a geração padrão como `G009` antes de importar partidas dessa geração.
