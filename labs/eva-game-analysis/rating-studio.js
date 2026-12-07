@@ -23,7 +23,7 @@ function addPanel(){
  '<div class="rating-form"><label>Geração<select id="rating-generation"></select></label><label>Origem<select id="rating-source"><option>FlyOrDie</option><option>Arena Chess</option><option>Outra</option></select></label><label>Rating inicial<input id="rating-seed" type="number" min="100" max="4000" value="1500"></label><label>Fator K<input id="rating-k" type="number" min="1" max="100" value="32"></label></div>',
  '<label class="rating-check"><input id="rating-trust-pgn" type="checkbox"> Confirmei a origem e a escala dos ratings de adversários presentes nos PGNs.</label>',
  '<p class="fineprint warning-text">Sem marcar a confirmação, partidas com rating no PGN não entram no cálculo. Ratings de FlyOrDie, Arena, FIDE, Chess.com e Lichess não devem ser misturados como se fossem equivalentes.</p><div id="generation-rating-output"></div></section></div>',
- '<div class="rating-history"><div class="panelhead"><div><h3>Histórico de atualização</h3><p class="muted">Cada linha mostra o rating antes e depois da partida. O histórico é recalculado com base no rating inicial configurado.</p></div><button id="rating-recalculate">Recalcular</button></div><div id="rating-history-table" class="analysis-table-wrap"></div></div>'
+ '<div class="rating-history"><div class="panelhead"><div><h3>Histórico de atualização</h3><p class="muted">Cada linha mostra o rating antes e depois da partida. O histórico é recalculado com base no rating inicial configurado.</p></div><button id="rating-recalculate">Calcular ELO com as partidas</button></div><div id="rating-history-table" class="analysis-table-wrap"></div></div>'
  ].join('');
  const stats=document.querySelector('.stats');if(stats)stats.insertAdjacentElement('afterend',p);bind();
 }
