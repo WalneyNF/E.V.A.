@@ -1,86 +1,100 @@
-# WMK EVA Game Analysis
+# WMK E.V.A. Game Analysis & Rating Studio
 
-Laboratório local para estudar partidas da E.V.A. por geração, usando Stockfish via UCI. A G009 é a linha de base inicial.
+Laboratório local para importar PGNs, revisar partidas e analisar posições com Stockfish. Esta versão acrescenta uma calculadora Elo convencional e um livro de rating operacional por geração/origem.
 
-## Requisitos
+## Requisitos e instalação
 
 - Windows 10/11.
 - Node.js 18 ou superior (sem dependências npm externas).
-- Stockfish para Windows (executável UCI). O caminho padrão configurado é `D:\engines\stockfish19\stockfish.exe`.
+- Stockfish UCI para Windows. Caminho padrão: D:\engines\stockfish19\stockfish.exe.
+- Conexão com a internet na versão atual para carregar chess.js e JSZip via CDN.
 
-## Iniciar
+1. Extraia a pasta labs/eva-game-analysis.
+2. Execute INICIAR.bat.
+3. O primeiro início cria config.json a partir de config.example.json.
+4. Se necessário, execute CONFIGURAR.bat e ajuste enginePath.
+5. Acesse http://127.0.0.1:8787. Não abra o HTML diretamente por file://.
+6. Importe PGNs ou ZIPs, selecione uma partida e use Analisar partida.
 
-1. Extraia a pasta `labs/eva-game-analysis`.
-2. Execute `INICIAR.bat`.
-3. Na primeira execução, o BAT cria `config.json` a partir de `config.example.json`.
-4. Se necessário, execute `CONFIGURAR.bat` e ajuste `enginePath` para o caminho real do seu `stockfish.exe`.
-5. Abra `http://127.0.0.1:8787` no navegador. Não abra o HTML diretamente por `file://`.
-6. Importe PGNs ou ZIPs de PGNs, selecione uma partida e clique em **Analisar partida**.
+## Módulos
 
-## O que esta etapa já implementa
+### Biblioteca PGN
 
-- Servidor HTTP local limitado a `127.0.0.1`.
-- Comunicação com Stockfish por UCI, sem Python e sem pacotes npm adicionais.
-- Análise das posições da partida em um único processo Stockfish, com profundidade selecionável.
-- Avaliação, melhor lance encontrado, ACPL estimado dos lances da E.V.A., imprecisões, erros e blunders.
-- Histórico local das partidas analisadas, agrupado por geração e plataforma.
-- Separação de FlyOrDie e Arena Chess.
-- Limpeza do histórico de análises sem apagar os PGNs importados.
+- Importação de arquivos PGN e ZIPs com PGNs.
+- Filtros por origem e geração.
+- Tabuleiro, navegação de lances e metadados.
+- Os dados ficam no armazenamento local do navegador.
 
-## Métricas e interpretação
+### Análise Stockfish
 
-- **ACPL:** média da perda em centipawns nos lances da E.V.A., calculada pela diferença entre a avaliação da posição antes e depois do lance, com as avaliações convertidas para o ponto de vista das Brancas.
-- **Imprecisão:** perda de pelo menos 50 cp.
-- **Erro:** perda de pelo menos 100 cp.
-- **Blunder:** perda de pelo menos 300 cp.
-- **Melhor lance encontrado:** percentual de lances da E.V.A. que coincidem com o melhor lance retornado pelo Stockfish na profundidade configurada.
+- Comunicação local por UCI, sem Python e sem pacotes npm adicionais.
+- Profundidade selecionável (12, 16, 20 ou 24 na interface).
+- Avaliação, melhor lance retornado, ACPL experimental, imprecisões, erros e blunders.
+- Histórico de análises separado por geração e origem.
 
-Esses limites são critérios experimentais deste laboratório, não uma classificação oficial universal. A avaliação depende da versão do Stockfish, profundidade, hardware e posição. Posições com mate podem não produzir perda em centipawns e ficam fora do ACPL.
+O ACPL desta versão é uma aproximação pela diferença entre avaliações antes/depois do lance, não um relatório oficial do Stockfish. Os limiares de 50/100/300 centipawns são convenções experimentais. Resultados dependem da versão, profundidade e configuração do motor.
 
-## Elo experimental e avaliação da geração
+### Calculadora Elo por partida
 
-O painel calcula um Elo estimado separadamente por geração e origem. Para cada partida, usa o rating do adversário que veio nas tags `WhiteElo`/`BlackElo` do PGN, desde que o lado da E.V.A. tenha sido identificado. A fórmula atual usa a média dos ratings dos adversários e o score agregado com suavização: `p = (pontos + 0,5) / (partidas_com_rating + 1)` e `Elo = rating_médio_adversários + 400 × log10(p / (1-p))`. Isso evita valores infinitos em séries curtas, mas não substitui um modelo de rating com adversários calibrados, intervalos de confiança e partidas suficientes. O número informado no PGN pode ser configurado/manualmente atribuído; confirme sua origem antes de tratá-lo como rating real.
+A calculadora aplica a fórmula Elo:
 
-Para avaliar uma geração, não olhe apenas o Elo: acompanhe ACPL, erros/blunders por lance, score, taxa de melhor lance, desempenho por cor, abertura e ritmo. Compare gerações com o mesmo Stockfish 19, profundidade, Hash, Threads, controle de tempo e conjunto de adversários. Como referência operacional, procure pelo menos 30–50 partidas por geração para tendências preliminares e 100 ou mais para análises mais estáveis. Não misture partidas FlyOrDie e Arena Chess.
+E = 1 / (1 + 10 ^ ((R_oponente - R_atual) / 400))
 
-## Como usar para comparar gerações
+R_novo = R_atual + K × (S_real - E)
 
-1. Configure a geração padrão como `G009` antes de importar partidas dessa geração.
-2. Confirme se o nome da E.V.A. e a cor jogada foram reconhecidos corretamente.
-3. Analise cada partida; apenas partidas analisadas entram no painel de desempenho das gerações.
-4. Mantenha FlyOrDie e Arena em grupos separados.
-5. Quando testar G010, altere a geração padrão para `G010` antes de importar as partidas novas.
-6. Compare ACPL, erros, blunders e score com amostras de tamanho razoável.
+- R_atual: rating antes da partida.
+- R_oponente: rating do adversário.
+- K: fator de desenvolvimento/volatilidade configurável.
+- S_real: 1 para vitória, 0,5 para empate e 0 para derrota.
+- E: score esperado.
 
-**Importante:** partidas antigas importadas sem tag de geração podem receber a geração padrão atual. Confira a geração atribuída antes de analisar. Para comparação científica, use a mesma versão/profundidade do Stockfish e condições semelhantes de tempo, adversários e cores.
+O K não é automaticamente definido como regra FIDE. É um parâmetro explícito para simulações. A calculadora não transforma ratings de plataformas diferentes em uma mesma escala.
 
-## Limitações conhecidas desta etapa
+### Rating operacional por geração
 
-- A identificação de jogadores, origem e geração depende das tags e nomes presentes no PGN e das configurações do laboratório. Revise os metadados antes de confiar nas estatísticas.
-- O parser PGN inicial não cobre todas as extensões de PGN, variantes, posições iniciais personalizadas ou todos os formatos de exportação. Se um lance não puder ser reproduzido legalmente a partir da posição inicial, a análise será interrompida.
-- O cálculo ACPL usa avaliações fixas de profundidade por posição; não é idêntico a uma análise profissional com MultiPV, tempos adaptativos e tratamento especializado de transições de mate.
-- O percentual de coincidência com o melhor lance não deve ser interpretado isoladamente como precisão de jogo.
-- **Elo estimado por geração:** usa somente partidas analisadas com rating do adversário presente no PGN. Calcula a média dos ratings adversários e aplica a transformação Elo ao score observado, com correção de continuidade (+0,5 ponto e +1 partida) para evitar infinito em amostras só de vitórias/derrotas. É um indicador exploratório suavizado, não um rating oficial nem uma estimativa com intervalo de confiança. Com poucas partidas, a incerteza é muito alta.
-- Os dados e o histórico ficam no armazenamento local do navegador. Exporte e preserve os PGNs originais.
-- Não há inferência confiável de uso de engine por adversários. Jogar lances fortes não prova assistência externa.
+O módulo mantém o cálculo separado por geração + origem (por exemplo, G009/Arena Chess e G009/FlyOrDie). O usuário define:
 
-## Configuração
+- Rating inicial (seed) da geração naquele grupo.
+- Fator K.
+- Se os ratings de adversários extraídos das tags WhiteElo/BlackElo dos PGNs foram conferidos e podem ser usados.
 
-Exemplo de `config.json`:
+Para cada partida válida, em ordem cronológica, calcula expectativa contra o rating do adversário e atualiza o rating da E.V.A. com a fórmula Elo. A tabela mostra rating anterior, score esperado, variação e rating posterior.
 
-```json
+Atenção: o rating inicial é uma âncora escolhida pelo usuário, não uma descoberta automática da força da E.V.A. Se o seed for 1500, por exemplo, o histórico será uma trajetória operacional a partir de 1500. O resultado não é rating FIDE nem uma estimativa absoluta da força da geração. Ratings de FlyOrDie, Arena Chess, FIDE, Chess.com e Lichess não devem ser misturados sem calibração.
+
+As tags Elo do PGN podem estar ausentes, desatualizadas, ser autodeclaradas ou pertencer a escalas distintas. Por segurança, as partidas com rating só entram no cálculo depois que a caixa de confirmação da origem for marcada. O laboratório não valida a autenticidade desses valores.
+
+## Como conduzir uma avaliação de geração
+
+1. Crie grupos independentes por ambiente: FlyOrDie, Arena Chess e pool de engines.
+2. Defina um rating inicial documentado para cada grupo; não altere o seed no meio da série.
+3. Use adversários de rating conhecido e da mesma escala.
+4. Mantenha controle de tempo, cor, versão da E.V.A. e configurações do Stockfish consistentes.
+5. Colete uma amostra razoável. 30–50 partidas servem apenas para tendências preliminares; 100 ou mais tendem a dar uma visão mais estável, sem eliminar viés do pool.
+6. Compare também ACPL, erros/blunders por lance, score, taxa de melhor lance, desempenho por cor e qualidade de conversão.
+7. Exporte o backup JSON regularmente. Os dados ficam no navegador e não são sincronizados entre computadores.
+
+## Limitações conhecidas
+
+- O parser PGN é inicial e pode não cobrir todas as extensões, variantes ou posições iniciais personalizadas.
+- A identificação de jogador, lado, geração e origem depende dos nomes e tags do PGN/configuração; confira os metadados.
+- A importação atual usa a posição inicial padrão; PGNs com FEN inicial customizada podem não ser analisados corretamente.
+- ACPL e classificação são métricas experimentais; mate e limites de avaliação exigem tratamento especializado.
+- O rating operacional depende integralmente do seed, K, origem e qualidade dos ratings adversários. Não exibe intervalo de confiança nem certifica a força absoluta.
+- O backup JSON exporta partidas, histórico de análise e configurações do módulo. Não envie o arquivo se contiver partidas ou dados que queira manter privados.
+- O backend escuta somente em 127.0.0.1. PGNs são analisados localmente. A interface carrega chess.js e JSZip de CDN.
+
+## Configuração Stockfish
+
+Exemplo de config.json:
+
 {
   "enginePath": "D:\\engines\\stockfish19\\stockfish.exe",
   "depth": 16,
   "threads": 1,
   "hash": 256
 }
-```
 
-A profundidade padrão pode ser ajustada entre 8 e 30; Threads entre 1 e 16; Hash entre 16 e 2048 MB. Comece com profundidade 12 ou 16 para validar o fluxo antes de usar profundidades maiores.
-
-## Segurança
-
-O servidor escuta somente em `127.0.0.1`, não na rede local. PGNs não são enviados a serviços externos pelo backend. O navegador ainda carrega as bibliotecas chess.js e JSZip por CDN na versão atual, portanto a importação/visualização inicial exige conexão para essas bibliotecas.
+Comece com profundidade 12 ou 16 para validar o fluxo antes de aumentar o custo de análise.
 
 WMK · Walney Moreira Klein · E.V.A.
