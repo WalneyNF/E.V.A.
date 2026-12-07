@@ -118,10 +118,11 @@
       if (!response.ok) throw new Error(payload.error || 'Falha na análise.');
       const positions = payload.positions;
       const title = detail.querySelector('h2')?.textContent || '';
-      const evaName = (document.getElementById('evaName')?.value || 'E.V.A.').toLowerCase();
+      const normalizeName = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+      const evaName = normalizeName(document.getElementById('evaName')?.value || 'EVA');
       let autoSide = null;
-      if (title.toLowerCase().split('×')[0].includes(evaName)) autoSide = 'white';
-      else if ((title.toLowerCase().split('×')[1] || '').includes(evaName)) autoSide = 'black';
+      if (normalizeName(title.split('×')[0]).includes(evaName)) autoSide = 'white';
+      else if (normalizeName(title.split('×')[1] || '').includes(evaName)) autoSide = 'black';
       const selectedSide = document.getElementById('eva-side').value;
       const evaSide = selectedSide === 'auto' ? autoSide : selectedSide;
       const rows = [];
