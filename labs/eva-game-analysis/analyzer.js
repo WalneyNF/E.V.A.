@@ -5,6 +5,35 @@
   const detail = document.getElementById('detail');
   if (!detail) return;
 
+  function getRecords() {
+    try { return JSON.parse(localStorage.getItem('wmk-eva-analysis-records') || '[]'); } catch { return []; }
+  }
+  function renderGenerationPanel() {
+    let panel = document.getElementById('generation-analysis-panel');
+    if (!panel) {
+      panel = document.createElement('section');
+      panel.id = 'generation-analysis-panel';
+      panel.className = 'panel generation-panel';
+      const stats = document.querySelector('.stats');
+      if (stats) stats.insertAdjacentElement('afterend', panel);
+    }
+    const records = getRecords();
+    const groups = new Map();
+    records.forEach(r => {
+      const key = r.generation + '|' + r.source;
+      if (!groups.has(key)) groups.set(key, { generation:r.generation, source:r.source, games:0, w:0, d:0, l:0, acpl:[], errors:0, blunders:0 });
+      const g = groups.get(key); g.games++; g.w += r.outcome === 'win' ? 1 : 0; g.d += r.outcome === 'draw' ? 1 : 0; g.l += r.outcome === 'loss' ? 1 : 0;
+      if (Number.isFinite(r.acpl)) g.acpl.push(r.acpl); g.errors += r.errors || 0; g.blunders += r.blunders || 0;
+    });
+    const rows = [...groups.values()].sort((a,b)=>a.generation.localeCompare(b.generation)||a.source.localeCompare(b.source));
+    panel.innerHTML = '<div class="panelhead"><div><h2>Desempenho das gerações</h2><p class="muted">Somente partidas efetivamente analisadas pelo Stockfish. FlyOrDie e Arena permanecem separados.</p></div><button class="ghost" id="clear-analysis-history">Limpar histórico de análises</button></div>' +
+      (rows.length ? '<div class="analysis-table-wrap"><table class="analysis-table"><thead><tr><th>Geração</th><th>Ambiente</th><th>Partidas</th><th>V/E/D</th><th>Score</th><th>ACPL médio</th><th>Erros</th><th>Blunders</th></tr></thead><tbody>' +
+      rows.map(g=>'<tr><td><b>'+esc(g.generation)+'</b></td><td>'+esc(g.source)+'</td><td>'+g.games+'</td><td>'+g.w+'/'+g.d+'/'+g.l+'</td><td>'+(((g.w+g.d*.5)/g.games)*100).toFixed(1)+'%</td><td>'+(g.acpl.length?(g.acpl.reduce((a,b)=>a+b,0)/g.acpl.length).toFixed(1):'—')+'</td><td>'+g.errors+'</td><td>'+g.blunders+'</td></tr>').join('') +
+      '</tbody></table></div>' : '<div class="empty">Nenhuma partida analisada ainda. Importe PGNs, abra uma partida e execute a análise Stockfish para começar a construir o histórico da G009.</div>');
+    const clear = document.getElementById('clear-analysis-history');
+    if (clear) clear.onclick = () => { if (confirm('Apagar somente o histórico de análises? Os PGNs importados serão preservados.')) { localStorage.removeItem('wmk-eva-analysis-records'); renderGenerationPanel(); } };
+  }
+
   async function health() {
     try {
       const r = await fetch('/api/health');
@@ -127,7 +156,19 @@
         ? '<div class="analysis-metrics"><article><small>Lances da E.V.A.</small><b>'+evaMoves+'</b></article><article><small>ACPL</small><b>'+(acpl == null ? '—' : acpl.toFixed(1))+'</b></article><article><small>Imprecisões</small><b>'+inaccuracies+'</b></article><article><small>Erros</small><b>'+errors+'</b></article><article><small>Blunders</small><b>'+blunders+'</b></article><article><small>Melhor lance encontrado</small><b>'+(evaMoves ? (bestMatches/evaMoves*100).toFixed(1)+'%' : '—')+'</b></article></div>'
         : '<p class="analysis-warning">Não foi possível identificar automaticamente qual lado é a E.V.A. Selecione Brancas ou Pretas para calcular as métricas da geração.</p>';
       results.innerHTML = summary + '<p class="muted">Avaliação em peões do ponto de vista das Brancas. ACPL calculado pela perda de avaliação entre a posição antes e depois de cada lance da E.V.A. Classificação experimental: imprecisão ≥50 cp, erro ≥100 cp, blunder ≥300 cp. Não representa uma nota oficial do Stockfish.</p><div class="analysis-table-wrap"><table class="analysis-table"><thead><tr><th>#</th><th>Lance</th><th>Lado</th><th>Avaliação antes</th><th>Melhor lance SF</th><th>Perda (cp)</th><th>Classificação</th></tr></thead><tbody>'+rows.map(r=>'<tr class="'+(r.isEva?'eva-row':'')+'"><td>'+r.ply+'</td><td><b>'+esc(r.san)+'</b></td><td>'+(r.mover==='white'?'Brancas':'Pretas')+(r.isEva?' · E.V.A.':'')+'</td><td>'+esc(r.eval)+'</td><td>'+esc(r.best)+'</td><td>'+(r.loss==null?'—':r.loss.toFixed(0))+'</td><td><span class="tag '+r.label[1]+'">'+r.label[0]+'</span></td></tr>').join('')+'</tbody></table></div>';
-      status.textContent = 'Análise concluída · Stockfish · profundidade solicitada ' + depth + ' · ' + positions.length + ' posições avaliadas.';
+      const meta = detail.querySelector('p.muted')?.textContent || '';
+      const generation = (meta.match(/\\bG\\d+\\b/i) || ['G009'])[0].toUpperCase();
+      const source = /FlyOrDie/i.test(meta) ? 'FlyOrDie' : /Arena Chess/i.test(meta) ? 'Arena Chess' : 'Outra';
+      const resultTag = (meta.match(/Resultado:\\s*(1-0|0-1|1\\/2-1\\/2|\\*)/) || [])[1] || '*';
+      let outcome = 'unknown';
+      if (resultTag === '1/2-1/2') outcome = 'draw';
+      else if (resultTag !== '*' && evaSide) outcome = ((resultTag === '1-0' && evaSide === 'white') || (resultTag === '0-1' && evaSide === 'black')) ? 'win' : 'loss';
+      const gameKey = [title, meta, sans.join(' ')].join('|');
+      const records = getRecords().filter(r=>r.gameKey!==gameKey);
+      records.push({ gameKey, generation, source, outcome, acpl, errors, blunders, analyzedAt:new Date().toISOString(), depth });
+      localStorage.setItem('wmk-eva-analysis-records', JSON.stringify(records));
+      renderGenerationPanel();
+      status.textContent = 'Análise concluída · Stockfish · profundidade solicitada ' + depth + ' · ' + positions.length + ' posições avaliadas. Resultado salvo no histórico da geração.';
     } catch (err) {
       status.textContent = 'Não foi possível concluir: ' + err.message;
     } finally {
@@ -137,6 +178,7 @@
 
   const observer = new MutationObserver(inject);
   observer.observe(detail, { childList:true, subtree:true });
+  renderGenerationPanel();
   health();
   setInterval(health, 10000);
 })();
