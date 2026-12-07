@@ -21,14 +21,14 @@
     const groups = new Map();
     records.forEach(r => {
       const key = r.generation + '|' + r.source;
-      if (!groups.has(key)) groups.set(key, { generation:r.generation, source:r.source, games:0, w:0, d:0, l:0, acpl:[], errors:0, blunders:0 });
+      if (!groups.has(key)) groups.set(key, { generation:r.generation, source:r.source, games:0, w:0, d:0, l:0, acpl:[], errors:0, blunders:0, rated:[] });
       const g = groups.get(key); g.games++; g.w += r.outcome === 'win' ? 1 : 0; g.d += r.outcome === 'draw' ? 1 : 0; g.l += r.outcome === 'loss' ? 1 : 0;
-      if (Number.isFinite(r.acpl)) g.acpl.push(r.acpl); g.errors += r.errors || 0; g.blunders += r.blunders || 0;
+      if (Number.isFinite(r.acpl)) g.acpl.push(r.acpl); g.errors += r.errors || 0; g.blunders += r.blunders || 0;\n      if (Number.isFinite(r.opponentRating) && r.opponentRating > 0 && ['win','draw','loss'].includes(r.outcome)) g.rated.push({ rating:r.opponentRating, score:r.outcome==='win'?1:r.outcome==='draw'?0.5:0 });
     });
     const rows = [...groups.values()].sort((a,b)=>a.generation.localeCompare(b.generation)||a.source.localeCompare(b.source));
-    panel.innerHTML = '<div class="panelhead"><div><h2>Desempenho das gerações</h2><p class="muted">Somente partidas efetivamente analisadas pelo Stockfish. FlyOrDie e Arena permanecem separados.</p></div><button class="ghost" id="clear-analysis-history">Limpar histórico de análises</button></div>' +
-      (rows.length ? '<div class="analysis-table-wrap"><table class="analysis-table"><thead><tr><th>Geração</th><th>Ambiente</th><th>Partidas</th><th>V/E/D</th><th>Score</th><th>ACPL médio</th><th>Erros</th><th>Blunders</th></tr></thead><tbody>' +
-      rows.map(g=>'<tr><td><b>'+esc(g.generation)+'</b></td><td>'+esc(g.source)+'</td><td>'+g.games+'</td><td>'+g.w+'/'+g.d+'/'+g.l+'</td><td>'+(((g.w+g.d*.5)/g.games)*100).toFixed(1)+'%</td><td>'+(g.acpl.length?(g.acpl.reduce((a,b)=>a+b,0)/g.acpl.length).toFixed(1):'—')+'</td><td>'+g.errors+'</td><td>'+g.blunders+'</td></tr>').join('') +
+    panel.innerHTML = '<div class="panelhead"><div><h2>Desempenho das gerações</h2><p class="muted">Somente partidas analisadas. Elo* é uma performance suavizada contra adversários com Elo informado no PGN; não é rating oficial. FlyOrDie e Arena permanecem separados.</p></div><button class="ghost" id="clear-analysis-history">Limpar histórico de análises</button></div>' +
+      (rows.length ? '<div class="analysis-table-wrap"><table class="analysis-table"><thead><tr><th>Geração</th><th>Ambiente</th><th>Partidas</th><th>V/E/D</th><th>Score</th><th>Elo estimado*</th><th>Jogos c/ rating</th><th>ACPL médio</th><th>Erros</th><th>Blunders</th></tr></thead><tbody>' +
+      rows.map(g=>{const n=g.rated.length,avg=n?g.rated.reduce((a,x)=>a+x.rating,0)/n:0,score=n?g.rated.reduce((a,x)=>a+x.score,0):0,p=n?(score+0.5)/(n+1):0,elo=n?Math.round(avg+400*Math.log10(p/(1-p))):null;return '<tr><td><b>'+esc(g.generation)+'</b></td><td>'+esc(g.source)+'</td><td>'+g.games+'</td><td>'+g.w+'/'+g.d+'/'+g.l+'</td><td>'+(((g.w+g.d*.5)/g.games)*100).toFixed(1)+'%</td><td>'+(elo===null?'—':elo)+' </td><td>'+n+'</td><td>'+(g.acpl.length?(g.acpl.reduce((a,b)=>a+b,0)/g.acpl.length).toFixed(1):'—')+'</td><td>'+g.errors+'</td><td>'+g.blunders+'</td></tr>';}).join('') +
       '</tbody></table></div>' : '<div class="empty">Nenhuma partida analisada ainda. Importe PGNs, abra uma partida e execute a análise Stockfish para começar a construir o histórico da G009.</div>');
     const clear = document.getElementById('clear-analysis-history');
     if (clear) clear.onclick = () => { if (confirm('Apagar somente o histórico de análises? Os PGNs importados serão preservados.')) { localStorage.removeItem('wmk-eva-analysis-records'); renderGenerationPanel(); } };
@@ -165,7 +165,7 @@
       else if (resultTag !== '*' && evaSide) outcome = ((resultTag === '1-0' && evaSide === 'white') || (resultTag === '0-1' && evaSide === 'black')) ? 'win' : 'loss';
       const gameKey = [title, meta, sans.join(' ')].join('|');
       const records = getRecords().filter(r=>r.gameKey!==gameKey);
-      records.push({ gameKey, generation, source, outcome, acpl, errors, blunders, analyzedAt:new Date().toISOString(), depth });
+      const opponentRating = Number(detail.dataset.opponentRating) || null;\n      records.push({ gameKey, generation, source, outcome, opponent:detail.dataset.opponent||'', opponentRating, acpl, errors, blunders, analyzedAt:new Date().toISOString(), depth });
       localStorage.setItem('wmk-eva-analysis-records', JSON.stringify(records));
       renderGenerationPanel();
       status.textContent = 'Análise concluída · Stockfish · profundidade solicitada ' + depth + ' · ' + positions.length + ' posições avaliadas. Resultado salvo no histórico da geração.';
