@@ -67,6 +67,7 @@ function bind(){
  ['rating-generation','rating-source','rating-seed','rating-k','rating-trust-pgn'].forEach(id=>$(id).addEventListener('change',recalculate));
  $('rating-recalculate').addEventListener('click',recalculate);$('rating-export').addEventListener('click',exportData);
  calcSingle();populate();recalculate();
+ const gamesNode=$('games'); if(gamesNode) new MutationObserver(()=>{populate();recalculate()}).observe(gamesNode,{childList:true});
  window.addEventListener('storage',e=>{if(e.key==='wmk-eva-games'){populate();recalculate()}});
 }
 addPanel();
