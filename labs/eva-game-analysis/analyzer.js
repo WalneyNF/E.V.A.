@@ -121,9 +121,9 @@
       const title = detail.querySelector('h2')?.textContent || '';
       const normalizeName = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
       const evaName = normalizeName(document.getElementById('evaName')?.value || 'EVA');
-      let autoSide = null;
-      if (normalizeName(title.split('×')[0]).includes(evaName)) autoSide = 'white';
-      else if (normalizeName(title.split('×')[1] || '').includes(evaName)) autoSide = 'black';
+      let autoSide = detail.dataset.side || null;
+      if (!autoSide && normalizeName(title.split('×')[0]).includes(evaName)) autoSide = 'white';
+      else if (!autoSide && normalizeName(title.split('×')[1] || '').includes(evaName)) autoSide = 'black';
       const selectedSide = document.getElementById('eva-side').value;
       const evaSide = selectedSide === 'auto' ? autoSide : selectedSide;
       const rows = [];
@@ -159,9 +159,9 @@
         : '<p class="analysis-warning">Não foi possível identificar automaticamente qual lado é a E.V.A. Selecione Brancas ou Pretas para calcular as métricas da geração.</p>';
       results.innerHTML = summary + '<p class="muted">Avaliação em peões do ponto de vista das Brancas. ACPL calculado pela perda de avaliação entre a posição antes e depois de cada lance da E.V.A. Classificação experimental: imprecisão ≥50 cp, erro ≥100 cp, blunder ≥300 cp. Não representa uma nota oficial do Stockfish.</p><div class="analysis-table-wrap"><table class="analysis-table"><thead><tr><th>#</th><th>Lance</th><th>Lado</th><th>Avaliação antes</th><th>Melhor lance SF</th><th>Perda (cp)</th><th>Classificação</th></tr></thead><tbody>'+rows.map(r=>'<tr class="'+(r.isEva?'eva-row':'')+'"><td>'+r.ply+'</td><td><b>'+esc(r.san)+'</b></td><td>'+(r.mover==='white'?'Brancas':'Pretas')+(r.isEva?' · E.V.A.':'')+'</td><td>'+esc(r.eval)+'</td><td>'+esc(r.best)+'</td><td>'+(r.loss==null?'—':r.loss.toFixed(0))+'</td><td><span class="tag '+r.label[1]+'">'+r.label[0]+'</span></td></tr>').join('')+'</tbody></table></div>';
       const meta = detail.querySelector('p.muted')?.textContent || '';
-      const generation = (meta.match(/\bG\d+\b/i) || ['G009'])[0].toUpperCase();
-      const source = /FlyOrDie/i.test(meta) ? 'FlyOrDie' : /Arena Chess/i.test(meta) ? 'Arena Chess' : 'Outra';
-      const resultTag = (meta.match(/Resultado:\s*(1-0|0-1|1\/2-1\/2|\*)/) || [])[1] || '*';
+      const generation = detail.dataset.generation || ((meta.match(/\bG\d+\b/i) || ['G009'])[0].toUpperCase());
+      const source = detail.dataset.source || (/FlyOrDie/i.test(meta) ? 'FlyOrDie' : /Arena Chess/i.test(meta) ? 'Arena Chess' : 'Outra');
+      const resultTag = detail.dataset.result || ((meta.match(/Resultado:\s*(1-0|0-1|1\/2-1\/2|\*)/) || [])[1] || '*');
       let outcome = 'unknown';
       if (resultTag === '1/2-1/2') outcome = 'draw';
       else if (resultTag !== '*' && evaSide) outcome = ((resultTag === '1-0' && evaSide === 'white') || (resultTag === '0-1' && evaSide === 'black')) ? 'win' : 'loss';
