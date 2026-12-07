@@ -23,7 +23,8 @@
       const key = r.generation + '|' + r.source;
       if (!groups.has(key)) groups.set(key, { generation:r.generation, source:r.source, games:0, w:0, d:0, l:0, acpl:[], errors:0, blunders:0, rated:[] });
       const g = groups.get(key); g.games++; g.w += r.outcome === 'win' ? 1 : 0; g.d += r.outcome === 'draw' ? 1 : 0; g.l += r.outcome === 'loss' ? 1 : 0;
-      if (Number.isFinite(r.acpl)) g.acpl.push(r.acpl); g.errors += r.errors || 0; g.blunders += r.blunders || 0;\n      if (Number.isFinite(r.opponentRating) && r.opponentRating > 0 && ['win','draw','loss'].includes(r.outcome)) g.rated.push({ rating:r.opponentRating, score:r.outcome==='win'?1:r.outcome==='draw'?0.5:0 });
+      if (Number.isFinite(r.acpl)) g.acpl.push(r.acpl); g.errors += r.errors || 0; g.blunders += r.blunders || 0;
+      if (Number.isFinite(r.opponentRating) && r.opponentRating > 0 && ['win','draw','loss'].includes(r.outcome)) g.rated.push({ rating:r.opponentRating, score:r.outcome==='win'?1:r.outcome==='draw'?0.5:0 });
     });
     const rows = [...groups.values()].sort((a,b)=>a.generation.localeCompare(b.generation)||a.source.localeCompare(b.source));
     panel.innerHTML = '<div class="panelhead"><div><h2>Desempenho das gerações</h2><p class="muted">Somente partidas analisadas. Elo* é uma performance suavizada contra adversários com Elo informado no PGN; não é rating oficial. FlyOrDie e Arena permanecem separados.</p></div><button class="ghost" id="clear-analysis-history">Limpar histórico de análises</button></div>' +
