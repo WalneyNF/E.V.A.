@@ -103,3 +103,15 @@ footer { padding:30px 0; color:var(--muted); font-size:12px; text-align:center; 
 
 /* Batch analysis and ChatGPT reports */
 .eva-batch-panel{margin:18px 0}.batch-controls{display:flex;flex-wrap:wrap;align-items:end;gap:10px}.batch-controls label{display:grid;gap:5px;color:var(--muted);font-size:12px}.batch-controls select{min-width:120px}.batch-controls .batch-check{display:flex;align-items:center;gap:7px;min-height:38px}.batch-progress{height:7px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin-top:12px}.batch-progress>div{height:100%;width:0;background:var(--purple);transition:width .2s}.eva-batch-panel #eva-batch-status{margin-top:12px;font-size:12px}.analysis-box #eva-copy-current{margin:8px 0 12px}
+
+/* Library management and folder import */
+.game{grid-template-columns:70px minmax(0,1fr) 34px}
+.game-info{min-width:0;overflow:hidden}
+.game-info b{display:block;overflow-wrap:anywhere}
+.game .remove-game{padding:5px 8px;min-width:30px;color:#fca5a5;border-color:rgba(252,165,165,.3)}
+.game .remove-game:hover{background:rgba(252,165,165,.12)}
+button.danger{background:#7f1d1d;color:#fee2e2;border:1px solid #b91c1c}
+button.danger:hover{background:#991b1b}
+#choose-folder{align-self:flex-start;margin-top:4px}
+#import-status{display:block;line-height:1.4}
+@media(max-width:520px){.game{grid-template-columns:65px minmax(0,1fr) 30px}.game-info b{font-size:13px}}
