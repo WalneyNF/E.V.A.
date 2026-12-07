@@ -55,6 +55,33 @@ Pacote publicado na release **1.2.0**: `WMK.GUI.CHESS.zip` (aproximadamente 9,7 
 
 ---
 
+
+
+### 🖥️ Telas do WMK GUI CHESS 1.2.0
+
+Abaixo estão algumas capturas de tela da interface gráfica do WMK GUI CHESS. As imagens mostram a área de jogo e painéis de configuração e gerenciamento da aplicação.
+
+<p align="center">
+  <img src="assets/wmk-gui-chess/screenshot-01.png" alt="WMK GUI CHESS — tabuleiro e interface principal" width="800">
+</p>
+
+<details>
+<summary>Ver outras telas e configurações</summary>
+
+| Tela | Pré-visualização |
+|---|---|
+| Interface principal | ![Interface principal](assets/wmk-gui-chess/screenshot-01.png) |
+| Configuração de jogo | ![Configuração de jogo](assets/wmk-gui-chess/screenshot-02.png) |
+| Configurações da engine | ![Configurações da engine](assets/wmk-gui-chess/screenshot-03.png) |
+| Biblioteca e gerenciamento | ![Biblioteca e gerenciamento](assets/wmk-gui-chess/screenshot-04.png) |
+| Parâmetros de análise | ![Parâmetros de análise](assets/wmk-gui-chess/screenshot-05.png) |
+| Painel de partidas | ![Painel de partidas](assets/wmk-gui-chess/screenshot-06.png) |
+| Configurações adicionais | ![Configurações adicionais](assets/wmk-gui-chess/screenshot-07.png) |
+| Preferências da interface | ![Preferências da interface](assets/wmk-gui-chess/screenshot-08.png) |
+| Tabuleiro e menu | ![Tabuleiro e menu](assets/wmk-gui-chess/screenshot-09.png) |
+
+</details>
+
 ## 📻 Download anterior — E.V.A. 9.7.0 — Radio Explorer Edition
 
 [![Baixar EVA 9.7.0](https://img.shields.io/badge/Download-EVA%209.7.0-14966b?style=for-the-badge&logo=github)](https://github.com/WalneyNF/E.V.A./releases/download/9.7.0/wmk_eva_9.7.0.zip)
