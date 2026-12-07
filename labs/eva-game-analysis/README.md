@@ -21,6 +21,9 @@ Laboratório local para importar PGNs, revisar partidas e analisar posições co
 ### Biblioteca PGN
 
 - Importação de arquivos PGN e ZIPs com PGNs.
+- Importação de todos os PGNs/ZIPs de uma pasta pelo seletor de diretório do navegador; arquivos duplicados são ignorados.
+- Remoção individual de partidas pela ação ✕ na linha da biblioteca.
+- Limpeza total da biblioteca com confirmação; também remove o histórico Stockfish associado, mas preserva as configurações do Rating Studio.
 - Filtros por origem e geração.
 - Tabuleiro, navegação de lances e metadados.
 - Os dados ficam no armazenamento local do navegador.
@@ -68,6 +71,12 @@ R_novo = R_atual + K × (S_real - E)
 - E: score esperado.
 
 O K não é automaticamente definido como regra FIDE. É um parâmetro explícito para simulações. A calculadora não transforma ratings de plataformas diferentes em uma mesma escala.
+
+### Calcular Elo com as partidas importadas
+
+No Rating Studio, selecione a geração e a origem, informe o rating inicial (seed) e o fator K, confirme que os ratings dos adversários nos PGNs pertencem à mesma escala e clique em **Calcular ELO com as partidas**. O sistema percorre as partidas válidas em ordem cronológica e atualiza o rating após cada resultado. Partidas sem rating adversário confiável, sem lado identificado ou sem resultado reconhecido são ignoradas.
+
+O botão permite recalcular a qualquer momento após importar ou remover partidas. A interface mostra a quantidade efetivamente usada e alerta quando a amostra é pequena. Sem ratings de adversários conhecidos e comparáveis, não é matematicamente possível inferir um Elo absoluto apenas a partir de vitórias, empates e derrotas; nesse caso, use score e métricas técnicas, não invente um rating.
 
 ### Rating operacional por geração
 
