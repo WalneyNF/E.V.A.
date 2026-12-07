@@ -39,6 +39,22 @@ Pré-release experimental publicada em 04/12/2026. Pacote: `EVA_9.8.0_xadrez.zip
 - Adversários configuráveis, partidas de avaliação e métricas de desempenho.
 - Documentação de arquitetura, CRUDs e testes em português.
 
+## ♟️ WMK GUI CHESS 1.2.0 — Interface gráfica para jogar xadrez
+
+Além dos laboratórios de desenvolvimento e experimentação da E.V.A., o projeto também disponibiliza o **WMK GUI CHESS 1.2.0**, uma interface gráfica (GUI) dedicada a jogar xadrez.
+
+Esta é uma aplicação voltada à experiência de jogo em uma interface gráfica própria. Ela deve ser entendida como uma GUI de xadrez, e não como uma nova versão do motor de inteligência artificial E.V.A.
+
+[![Baixar WMK GUI CHESS 1.2.0](https://img.shields.io/badge/Download-WMK%20GUI%20CHESS%201.2.0-6d4aff?style=for-the-badge&logo=github)](https://github.com/WalneyNF/E.V.A./releases/download/1.2.0/WMK.GUI.CHESS.zip)
+
+**[Baixar WMK.GUI.CHESS.zip](https://github.com/WalneyNF/E.V.A./releases/download/1.2.0/WMK.GUI.CHESS.zip)** · [Página da release 1.2.0](https://github.com/WalneyNF/E.V.A./releases/tag/1.2.0) · [Todas as versões](https://github.com/WalneyNF/E.V.A./releases)
+
+Pacote publicado na release **1.2.0**: `WMK.GUI.CHESS.zip` (aproximadamente 9,7 MB). Baixe o ZIP na seção **Assets** da release e extraia em uma pasta própria. Consulte os arquivos de instrução incluídos no pacote para conhecer os requisitos e a forma de inicialização.
+
+> **Observação:** WMK GUI CHESS é a interface para jogar xadrez. O Chess Lab / E.V.A. continua sendo o ambiente de desenvolvimento, teste e avaliação das engines. Não confunda a GUI com o motor de xadrez: são componentes com finalidades diferentes.
+
+---
+
 ## 📻 Download anterior — E.V.A. 9.7.0 — Radio Explorer Edition
 
 [![Baixar EVA 9.7.0](https://img.shields.io/badge/Download-EVA%209.7.0-14966b?style=for-the-badge&logo=github)](https://github.com/WalneyNF/E.V.A./releases/download/9.7.0/wmk_eva_9.7.0.zip)
