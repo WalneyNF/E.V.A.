@@ -38,13 +38,23 @@ function populate(){
  sel.innerHTML=values.length?values.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join(''):'<option value="G009">G009</option>';
  sel.value=values.includes(prev)?prev:(values[0]||'G009');
  if(state.source)$('rating-source').value=state.source;
- if(state.seed!=null)$('rating-seed').value=state.seed;
- if(state.k!=null)$('rating-k').value=state.k;
- $('rating-trust-pgn').checked=state.trustPgn===true;
+ loadProfile();
 }
 function group(){return {generation:$('rating-generation').value||'G009',source:$('rating-source').value,seed:Number($('rating-seed').value),k:Number($('rating-k').value),trust:$('rating-trust-pgn').checked}}
+function profileKey(g){return g.generation+'|'+g.source}
+function loadProfile(){
+ const key=profileKey({generation:$('rating-generation').value||'G009',source:$('rating-source').value});
+ const p=(state.profiles||{})[key]||{};
+ $('rating-seed').value=p.seed??1500;
+ $('rating-k').value=p.k??32;
+ $('rating-trust-pgn').checked=p.trustPgn===true;
+}
+function saveProfile(c){
+ state.profiles=state.profiles||{};
+ state.profiles[profileKey(c)]={seed:c.seed,k:c.k,trustPgn:c.trust};
+}
 function recalculate(){
- const c=group();state={...state,generation:c.generation,source:c.source,seed:c.seed,k:c.k,trustPgn:c.trust};saveConfig(state);
+ const c=group();state={...state,generation:c.generation,source:c.source,seed:c.seed,k:c.k,trustPgn:c.trust};saveProfile(c);saveConfig(state);
  const out=$('generation-rating-output'),table=$('rating-history-table');
  if(!Number.isFinite(c.seed)||c.seed<100||c.seed>4000||!Number.isFinite(c.k)||c.k<1||c.k>100){out.innerHTML='<p class="warning-text">Rating inicial deve estar entre 100 e 4000; K deve estar entre 1 e 100.</p>';table.innerHTML='';return}
  const all=readGames().filter(g=>(g.generation||'G009')===c.generation&&(g.source||'Outra')===c.source);
@@ -64,7 +74,8 @@ function exportData(){
 }
 function bind(){
  ['elo-current','elo-opponent','elo-k','elo-result'].forEach(id=>$(id).addEventListener('input',calcSingle));
- ['rating-generation','rating-source','rating-seed','rating-k','rating-trust-pgn'].forEach(id=>$(id).addEventListener('change',recalculate));
+ ['rating-generation','rating-source'].forEach(id=>$(id).addEventListener('change',()=>{loadProfile();recalculate()}));
+ ['rating-seed','rating-k','rating-trust-pgn'].forEach(id=>$(id).addEventListener('change',recalculate));
  $('rating-recalculate').addEventListener('click',recalculate);$('rating-export').addEventListener('click',exportData);
  calcSingle();populate();recalculate();
  const gamesNode=$('games'); if(gamesNode) new MutationObserver(()=>{populate();recalculate()}).observe(gamesNode,{childList:true});
