@@ -28,7 +28,7 @@
       if(gens.includes(old))gen.value=old;
       const sources=[...new Set(all.map(g=>g.source||'Outra'))]; if(sources.length===1)src.value=sources[0];
     }
-    refresh(); panel.querySelector('#eva-batch-run').addEventListener('click',runBatch); panel.querySelector('#eva-copy-report').addEventListener('click',copyBatchReport);
+    refresh(); const gameList=document.getElementById('games'); if(gameList)new MutationObserver(refresh).observe(gameList,{childList:true}); panel.querySelector('#eva-batch-run').addEventListener('click',runBatch); panel.querySelector('#eva-copy-report').addEventListener('click',copyBatchReport);
     window.addEventListener('wmk-eva-games-updated',refresh);
   }
   async function waitForAnalysisPanel(){
