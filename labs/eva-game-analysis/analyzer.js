@@ -41,7 +41,7 @@
     const generation=$('batch-generation').value,source=$('batch-source').value,depth=Number($('batch-depth').value),repeat=$('batch-repeat').checked;
     const all=window.WMK_EVA.getGames().filter(g=>(g.generation||'G009')===generation&&(!source||(g.source||'Outra')===source));
     if(!all.length){status.textContent='Nenhuma partida encontrada neste grupo.';return;}
-    const records=getRecords(),todo=all.filter(g=>repeat||!records.some(r=>r.generation===generation&&r.source===(g.source||'Outra')&&r.opponent===(g.opponent||'')&&r.date===(g.date||'')&&Number(r.depth)===depth));
+    const records=getRecords(),todo=all.filter(g=>repeat||!records.some(r=>r.generation===generation&&r.source===(g.source||'Outra')&&r.opponent===(g.opponent||'')&&r.date===(g.date||'')&&r.white===(g.headers.White||'')&&r.black===(g.headers.Black||'')&&Number(r.depth)===depth));
     if(!todo.length){status.textContent='Todas as partidas já têm análise nesta profundidade.';return;}
     if(!confirm('Serão analisadas '+todo.length+' partidas na profundidade '+depth+'. O Stockfish processará as posições de cada jogo sequencialmente; isso pode levar bastante tempo. Continuar?'))return;
     button.disabled=true;let ok=0,failed=0;
@@ -62,8 +62,18 @@
     const all=window.WMK_EVA?window.WMK_EVA.getGames().filter(g=>(g.generation||'G009')===generation&&(!source||(g.source||'Outra')===source)):[],records=getRecords().filter(r=>r.generation===generation&&(!source||r.source===source));
     const analyzedKeys=new Set(records.map(r=>[r.opponent,r.date].join('|'))),wins=records.filter(r=>r.outcome==='win').length,draws=records.filter(r=>r.outcome==='draw').length,losses=records.filter(r=>r.outcome==='loss').length,valid=records.filter(r=>Number.isFinite(r.acpl)),avg=valid.length?valid.reduce((a,r)=>a+r.acpl,0)/valid.length:null;
     const depths=[...new Set(records.map(r=>r.depth))].sort((a,b)=>a-b);
-    const lines=['RELATÓRIO WMK E.V.A. — AVALIAÇÃO DA GERAÇÃO','Geração: '+generation,'Origem: '+(source||'Todas'),'Partidas importadas: '+all.length,'Registros de análise Stockfish: '+records.length,'Partidas sem análise identificada: '+Math.max(0,all.length-analyzedKeys.size),'Profundidades: '+(depths.join(', ')||'nenhuma'),'V/E/D nas análises: '+wins+'/'+draws+'/'+losses,'Score: '+(wins+draws+losses?((wins+draws*.5)/(wins+draws+losses)*100).toFixed(1)+'%':'—'),'ACPL médio (proxy experimental): '+(avg==null?'—':avg.toFixed(1)),'Erros: '+records.reduce((a,r)=>a+(r.errors||0),0),'Blunders: '+records.reduce((a,r)=>a+(r.blunders||0),0),'','PARTIDAS:'];
-    all.forEach(g=>{const r=records.find(x=>x.opponent===(g.opponent||'')&&x.date===(g.date||''));lines.push('- '+(g.headers.White||'Brancas')+' × '+(g.headers.Black||'Pretas')+' | '+(g.date||'sem data')+' | '+(g.headers.Result||'*')+' | adversário '+(g.opponent||'—')+' | rating PGN '+(g.rating||'—')+' | '+(r?'analisada, profundidade '+r.depth+', ACPL '+(r.acpl==null?'—':r.acpl):'sem análise'))});
+    let eloText='Rating operacional: não configurado.';
+    try{
+      const cfg=JSON.parse(localStorage.getItem('wmk-eva-rating-studio-v1')||'{}'),profile=(cfg.profiles||{})[generation+'|'+(source||all[0]?.source||'Outra')];
+      if(profile){
+        const rated=all.filter(g=>profile.trustPgn&&Number.isFinite(Number(g.rating))&&Number(g.rating)>=100&&Number(g.rating)<=4000&&['win','draw','loss'].includes(g.outcome)&&g.side);
+        let current=Number(profile.seed)||1500;const k=Number(profile.k)||32;
+        rated.forEach(g=>{const expected=1/(1+Math.pow(10,(Number(g.rating)-current)/400)),actual=g.outcome==='win'?1:g.outcome==='draw'?.5:0;current+=k*(actual-expected)});
+        eloText='Rating operacional: '+current.toFixed(1)+' | seed '+profile.seed+' | K '+k+' | partidas válidas '+rated.length+' | ratings PGN confirmados '+(profile.trustPgn?'sim':'não');
+      }
+    }catch{}
+    const lines=['RELATÓRIO WMK E.V.A. — AVALIAÇÃO DA GERAÇÃO','Geração: '+generation,'Origem: '+(source||'Todas'),'Partidas importadas: '+all.length,'Registros de análise Stockfish: '+records.length,'Partidas sem análise identificada: '+Math.max(0,all.length-analyzedKeys.size),'Profundidades: '+(depths.join(', ')||'nenhuma'),'V/E/D nas análises: '+wins+'/'+draws+'/'+losses,'Score: '+(wins+draws+losses?((wins+draws*.5)/(wins+draws+losses)*100).toFixed(1)+'%':'—'),'ACPL médio (proxy experimental): '+(avg==null?'—':avg.toFixed(1)),'Erros: '+records.reduce((a,r)=>a+(r.errors||0),0),'Blunders: '+records.reduce((a,r)=>a+(r.blunders||0),0),eloText,'','PARTIDAS:'];
+    all.forEach(g=>{const r=records.find(x=>x.opponent===(g.opponent||'')&&x.date===(g.date||'')&&x.white===(g.headers.White||'')&&x.black===(g.headers.Black||''));lines.push('- '+(g.headers.White||'Brancas')+' × '+(g.headers.Black||'Pretas')+' | '+(g.date||'sem data')+' | '+(g.headers.Result||'*')+' | adversário '+(g.opponent||'—')+' | rating PGN '+(g.rating||'—')+' | '+(r?'analisada, profundidade '+r.depth+', ACPL '+(r.acpl==null?'—':r.acpl):'sem análise'))});
     lines.push('','RESSALVAS: ACPL é proxy experimental, não métrica oficial. Rating no PGN não comprova a escala. Não misturar plataformas ou pools sem calibração.','Solicitação: avalie força, consistência, qualidade dos lances, suficiência da amostra e próximos testes.');
     copyText(lines.join('\n')).then(()=>$('eva-batch-status').textContent='Relatório copiado. Cole o conteúdo na conversa do ChatGPT.').catch(()=>$('eva-batch-status').textContent='Falha ao copiar relatório.');
   }
@@ -233,7 +243,7 @@
       const gameKey = [title, meta, sans.join(' ')].join('|');
       const records = getRecords().filter(r=>r.gameKey!==gameKey);
       const opponentRating = Number(detail.dataset.opponentRating) || null;
-      records.push({ gameKey, generation, source, outcome, opponent:detail.dataset.opponent||'', opponentRating, date:detail.querySelector('p.muted')?.textContent.match(/\d{4}\.\d{2}\.\d{2}/)?.[0]||'', side:evaSide, acpl, errors, blunders, analyzedAt:new Date().toISOString(), depth });
+      records.push({ gameKey, generation, source, outcome, opponent:detail.dataset.opponent||'', opponentRating, white:title.split(' × ')[0]||'', black:title.split(' × ')[1]||'', date:detail.querySelector('p.muted')?.textContent.match(/\d{4}\.\d{2}\.\d{2}/)?.[0]||'', side:evaSide, acpl, errors, blunders, analyzedAt:new Date().toISOString(), depth });
       localStorage.setItem('wmk-eva-analysis-records', JSON.stringify(records));
       renderGenerationPanel();
       status.textContent = 'Análise concluída · Stockfish · profundidade solicitada ' + depth + ' · ' + positions.length + ' posições avaliadas. Resultado salvo no histórico da geração.';
