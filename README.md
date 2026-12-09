@@ -26,6 +26,20 @@ Pré-release experimental publicada em 04/12/2026. Pacote: `EVA_9.8.0_xadrez.zip
 
 **Estado da auditoria:** a publicação e os metadados do ZIP foram confirmados no GitHub; o conteúdo interno e a execução da 9.8.0 ainda não foram validados. Os itens de teste acima não constituem confirmação de funcionalidades.
 
+## 📻 Web Radio Player — catálogo com mais de 53.000 rádios
+
+A distribuição também conta com um **player de Web Rádio** integrado à E.V.A., acompanhado de um catálogo com **mais de 53.000 emissoras cadastradas**.
+
+Com o player, você pode:
+
+- Pesquisar e explorar as emissoras disponíveis no catálogo.
+- Selecionar uma estação e iniciar a reprodução pelo player.
+- **Editar os cadastros existentes**, ajustando as informações da emissora e do fluxo de transmissão.
+- **Cadastrar novas rádios**, ampliando o catálogo com suas próprias estações.
+- Manter uma coleção de emissoras organizada e personalizável.
+
+**Importante:** ter uma emissora cadastrada não garante que sua transmissão esteja online. A reprodução depende da disponibilidade do stream, do formato compatível e das permissões de acesso do servidor da rádio. O catálogo é destinado à escuta; não autoriza retransmitir conteúdo protegido.
+
 ### 📚 Central de manuais
 
 - [Chess Lab 9.8.0 — instalação, Arena UCI, diagnóstico e treinamento](manuais/CHESS-LAB-9.8.0.md)
